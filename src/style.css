@@ -151,15 +151,44 @@ section{padding:72px 0}
 .journey li:not(:last-child)::after{content:'→';position:absolute;right:-14px;top:28px;color:var(--gold);font-weight:900;font-size:18px;z-index:1}
 .alt{margin:12px 0 0;font-size:15px;color:var(--muted)}
 .alt a{color:#d6d3cb}
-.dd-note{display:flex;align-items:center;gap:10px;margin:26px 0 0;font-size:13px;color:var(--muted)}
-.dd-note img{height:16px;width:auto;opacity:.85}
-.dd-note a{color:var(--muted)}
 .sticky-cta{display:none}
+
+/* hero: wideo / zdjęcie */
+.hero-media{justify-self:center;text-align:center}
+.hero-media img{width:min(380px,80vw);height:auto;aspect-ratio:1;filter:drop-shadow(0 20px 60px rgba(216,182,100,.18))}
+.hero-media p{letter-spacing:4px;font-size:12px;color:var(--gold);margin-top:16px}
+.hero-media.has-media{justify-self:stretch;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid rgba(216,182,100,.35)}
+.hero-media.has-media video,.hero-media.has-media img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;filter:none}
+
+/* chemia */
+.chem{margin-top:40px;padding-top:26px;border-top:1px solid var(--line);text-align:center}
+.chem p{margin:0 0 14px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+.chem ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px}
+.chem li{font-size:19px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#8b877c;transition:color .3s}
+.chem li:hover{color:var(--gold)}
+
+/* pakiety, powłoki, bony */
+.packs,.tiers,.vouchers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.pack,.tier,.voucher{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.pack.featured,.tier.featured{border-color:var(--gold);background:radial-gradient(120% 140% at 100% 0%,rgba(216,182,100,.14),transparent 60%),var(--card)}
+.badge{position:absolute;top:-11px;left:18px;background:var(--gold);color:#16120a;font-size:11px;font-weight:800;letter-spacing:.5px;padding:3px 10px;border-radius:999px}
+.tier-name{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.pack h3,.tier h3,.voucher h3{margin:0}
+.pack p,.tier p{margin:0;font-size:15px}
+.pack ul{margin:4px 0;padding-left:18px;color:#d6d3cb;font-size:15px}
+.dur{font-size:14px;color:#c9c6be}
+.dur b{color:var(--text)}
+.amt{font-size:26px;font-weight:900;color:var(--gold);margin-top:auto}
+.pack-btns{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.link{background:none;border:0;padding:0;color:var(--gold);font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none}
+.fine{font-size:13px;color:var(--muted);margin:14px 0 0}
+.v-ico{color:var(--gold)}
+.tier .btn{align-self:flex-start}
 
 /* odbiór i dostawa */
 .pick{display:grid;grid-template-columns:1fr 1fr .9fr;gap:16px;margin-top:24px}
 .pick-opt{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
-.pick-ico{font-size:28px;line-height:1}
+.pick-ico{color:var(--gold);flex:none;line-height:0}
 .pick-opt p{margin:0;color:#c9c6be;font-size:15px}
 .pick-zones{background:var(--card);border:1px solid rgba(216,182,100,.45);border-radius:10px;padding:20px}
 .pick-zones ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
@@ -222,7 +251,8 @@ footer a{color:#cfccc4}
   .pick{grid-template-columns:1fr}
   .journey li:not(:last-child)::after{content:'↓';right:auto;left:30px;top:auto;bottom:-15px}
   .hero .wrap,.svc-hero .wrap,.cfg,.visit,.contact,.two{grid-template-columns:1fr}
-  .hero-emblem{display:none}
+  .hero-media:not(.has-media){display:none}
+  .packs,.tiers,.vouchers{grid-template-columns:1fr;gap:22px}
   .gal,.cards,.reviews{grid-template-columns:1fr}
   .nav{gap:18px}
   .proc{grid-template-columns:1fr 1fr}
@@ -244,3 +274,5 @@ footer a{color:#cfccc4}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv{opacity:1;transform:none}
 }
+
+.dd img{display:inline-block;vertical-align:-3px;margin-right:6px;height:16px;width:auto}

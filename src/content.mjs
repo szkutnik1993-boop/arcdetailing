@@ -42,7 +42,9 @@ export const SERVICES = [
   { id: 'tapicerka', cat: 'Wnętrze', name: 'Pranie tapicerki', price: 600, desc: 'Kompleksowe czyszczenie wnętrza z praniem tapicerki.' },
   { id: 'one-step', cat: 'Lakier', name: 'Korekta One Step', price: 1200, desc: 'Odświeżenie połysku i redukcja dużej części drobnych rys.', group: 'korekta' },
   { id: 'two-step', cat: 'Lakier', name: 'Korekta Two Step', price: 1800, desc: 'Mocniejsza, dwuetapowa korekta dla bardziej wymagającego lakieru.', group: 'korekta' },
-  { id: 'ceramika', cat: 'Ochrona', name: 'Powłoka ceramiczna', price: 800, desc: 'Do 2 lat ochrony, łatwiejsze mycie, mocne odpychanie wody. Wymaga przygotowanego lakieru.' },
+  { id: 'ceramika', cat: 'Ochrona', name: 'Powłoka Start – CarPro CQuartz UK 3.0', price: 800, desc: 'Deklarowana trwałość do 2 lat. Wymaga przygotowanego lakieru.', group: 'powloka' },
+  { id: 'ceramika-premium', cat: 'Ochrona', name: 'Powłoka Premium – Gyeon Q² Syncro EVO', price: 1500, desc: 'Dwuwarstwowa, deklarowana trwałość do 50 miesięcy / 50 000 km.', group: 'powloka' },
+  { id: 'ceramika-signature', cat: 'Ochrona', name: 'Powłoka ARC Signature – Gtechniq Crystal Serum Light + EXO v5', price: 2500, desc: 'Z hydrofobową warstwą EXO, deklarowana trwałość do 5 lat.', group: 'powloka' },
 ];
 // Dodatki spoza cennika DetailDesk – trafiają do rezerwacji jako uwagi
 export const ADDONS = [
@@ -55,6 +57,24 @@ export const FINAL_NOTE = 'Ostateczna cena po oględzinach';
 
 // Ceny „od” pokazywane na stronie (małe auto)
 export const FROM = { wnetrze: 300, tapicerka: 600, oneStep: 1200, twoStep: 1800, ceramika: 800 };
+
+// Powłoki ceramiczne – trzy poziomy (te same ceny co w konfiguratorze)
+export const COATINGS = [
+  { id: 'ceramika', tier: 'Start', product: 'CarPro CQuartz UK 3.0', durability: 'do 2 lat', desc: 'Sprawdzona powłoka ceramiczna: połysk, łatwiejsze mycie i odpychanie wody.', from: 800 },
+  { id: 'ceramika-premium', tier: 'Premium', product: 'Gyeon Q² Syncro EVO', durability: 'do 50 miesięcy / 50 000 km', desc: 'Dwuwarstwowa powłoka: twarda baza i hydrofobowa warstwa wierzchnia.', from: 1500, featured: true },
+  { id: 'ceramika-signature', tier: 'ARC Signature', product: 'Gtechniq Crystal Serum Light + EXO v5', durability: 'do 5 lat', desc: 'Powłoka ceramiczna z hydrofobową warstwą EXO – nasz najwyższy poziom ochrony.', from: 2500 },
+];
+export const COATING_NOTE = 'Trwałość deklarowana przez producenta, przy regularnej pielęgnacji i corocznym przeglądzie powłoki w ARC.';
+
+// Gotowe pakiety (cena „od” = suma cen usług dla małego auta)
+export const PACKAGES = [
+  { id: 'basic', name: 'Basic', tagline: 'Czyste auto w środku i na zewnątrz.', services: ['mycie-wosk', 'wnetrze'] },
+  { id: 'premium', name: 'Premium', tagline: 'Odświeżony lakier i ochrona na lata.', services: ['one-step', 'ceramika-premium', 'wnetrze'], featured: true },
+  { id: 'signature', name: 'ARC Signature', tagline: 'Pełna korekta, nasza najlepsza powłoka i wnętrze.', services: ['two-step', 'ceramika-signature', 'tapicerka'] },
+];
+
+// Chemia, na której pracujemy (nazwy marek – bez logotypów producentów)
+export const CHEMIA = ['ADBL', 'Koch-Chemie', 'CarPro', 'Gyeon', 'Gtechniq', 'Labocosmetica'];
 
 export const REALIZACJE = [
   { id: 'korekta-czarnego-lakieru', file: 'korekta-czarnego-lakieru', title: 'Czarny lakier', service: 'Korekta lakieru', text: 'Rysy, swirle i utrata głębi lakieru. Zobacz efekt korekty wykonanej przez ARC w świetle inspekcyjnym.', alt: ['Czarny lakier z widocznymi rysami przed korektą ARC', 'Czarny lakier po korekcie wykonanej przez ARC'] },
@@ -135,10 +155,11 @@ export const SERVICE_PAGES = [
     getH: 'Co obejmuje dobry zakres?',
     get: ['Ocenę lakieru przed aplikacją', 'Mycie i pełne przygotowanie powierzchni', 'Korektę, jeśli stan lakieru tego wymaga', 'Aplikację oraz kontrolę powłoki zgodnie z jej wymaganiami'],
     steps: [['Ocena auta', 'Sprawdzamy stan lakieru i ustalamy, czy potrzebna jest korekta.'], ['Oczyszczanie', 'Mycie, dekontaminacja i odtłuszczenie przygotowują powierzchnię.'], ['Przygotowanie lakieru', 'Nowy lub wcześniej korygowany lakier może wymagać mniejszego zakresu. Pozostałe auta zwykle wymagają polerowania.'], ['Aplikacja i utwardzanie', 'Nakładamy dobrane zabezpieczenie i zapewniamy mu właściwe warunki po aplikacji.']],
-    prices: [{ name: 'Powłoka ceramiczna · do 2 lat', text: 'Cena powłoki po właściwym przygotowaniu lakieru.', from: FROM.ceramika, book: 'ceramika' }, { name: 'Przygotowanie lakieru', text: 'Zakres zależy od stanu lakieru; może obejmować One Step lub Two Step.', from: null, book: 'one-step' }],
+    tiers: true, // karty powłok Start / Premium / ARC Signature
+    prices: [{ name: 'Powłoka Start', text: 'CarPro CQuartz UK 3.0', from: 800, book: 'ceramika' }, { name: 'Powłoka Premium', text: 'Gyeon Q² Syncro EVO', from: 1500, book: 'ceramika-premium' }, { name: 'Powłoka ARC Signature', text: 'Gtechniq Crystal Serum Light + EXO v5', from: 2500, book: 'ceramika-signature' }],
     faq: [
-      ['Ile kosztuje powłoka ceramiczna?', `Powłoka ceramiczna kosztuje od ${FROM.ceramika} zł. Do tego dochodzi przygotowanie lakieru, którego zakres ustalamy po oględzinach.`],
-      ['Jak długo utrzymuje się zabezpieczenie lakieru?', 'Zależy od produktu, przygotowania powierzchni, przebiegu i sposobu mycia. Oferowana powłoka ma deklarowaną trwałość do 2 lat przy prawidłowej pielęgnacji.'],
+      ['Ile kosztuje powłoka ceramiczna?', 'Powłoka Start (CarPro CQuartz UK 3.0) od 800 zł, Premium (Gyeon Q² Syncro EVO) od 1500 zł, ARC Signature (Gtechniq Crystal Serum Light + EXO v5) od 2500 zł. Do tego dochodzi przygotowanie lakieru, którego zakres ustalamy po oględzinach.'],
+      ['Jak długo utrzymuje się zabezpieczenie lakieru?', 'Zależy od produktu, przygotowania powierzchni, przebiegu i sposobu mycia. Producenci deklarują: Start do 2 lat, Premium do 50 miesięcy / 50 000 km, ARC Signature do 5 lat – przy regularnej pielęgnacji i corocznym przeglądzie powłoki w ARC.'],
       ['Czy przed ceramiką trzeba polerować samochód?', 'Najczęściej tak, ponieważ powłoka utrwala aktualny wygląd lakieru. W nowym lub niedawno korygowanym aucie wystarczający zakres potwierdzamy po oględzinach.'],
       ['Czy ceramika chroni przed rysami?', 'Ogranicza drobne ślady i ułatwia pielęgnację, ale nie zabezpiecza przed każdym zarysowaniem, uderzeniem kamienia ani niewłaściwym myciem.'],
       ['Kiedy można odebrać auto?', 'Termin odbioru zależy od przygotowania i czasu potrzebnego na wstępne utwardzenie powłoki. Podajemy go przed rozpoczęciem prac.'],

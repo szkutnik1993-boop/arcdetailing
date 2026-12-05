@@ -62,6 +62,15 @@
     var top = root.getBoundingClientRect().top;
     if (top < 0) root.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
+  // „Dopasuj w konfiguratorze” przy pakietach: zaznacz usługi pakietu i przejdź do kroku usług
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pack]');
+    if (!b) return;
+    S.serviceIds = b.getAttribute('data-pack').split(',').filter(function (id) { return D.SERVICES.some(function (s) { return s.id === id; }); });
+    S.step = 2;
+    render();
+    root.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
   // usługa wybrana z podstrony (np. /#wycena?usluga=one-step) – od razu zaznaczona
   var pre = (location.hash.split('?')[1] || '').match(/usluga=([a-z-]+)/);
   if (pre && D.SERVICES.some(function (s) { return s.id === pre[1]; })) S.serviceIds = [pre[1]];

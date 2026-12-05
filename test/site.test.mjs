@@ -50,7 +50,7 @@ test('wszystkie strony: lang="pl", tytuł, opis, canonical, stopka DetailDesk', 
     const d = h.match(/name="description" content="([^"]*)"/)[1];
     assert.ok(d.length >= 80 && d.length <= 175, `${f}: opis ${d.length} znaków`);
     assert.match(h, /<link rel="canonical" href="https:\/\/arcdetailing\.pl\//, f);
-    assert.match(h, /Rezerwacje obsługuje <a href="https:\/\/detaildesk\.pl\/"/, f);
+    assert.match(h, /Rezerwacje działają w <a href="https:\/\/detaildesk\.pl\/"/, f);
     assert.equal((h.match(/<h1>/g) || []).length, 1, `${f}: jeden H1`);
     lds(h); // poprawny JSON-LD
   }
@@ -61,7 +61,9 @@ test('SEO lokalne: AutoWash z telefonem, obszarem 50 km i cenami od', () => {
   assert.equal(b.telephone, '+48 691 192 432');
   assert.equal(b.areaServed.find((a) => a['@type'] === 'GeoCircle').geoRadius, 50000);
   assert.equal(b.address.addressLocality, 'Arcelin');
-  assert.deepEqual(b.makesOffer.map((o) => o.priceSpecification.minPrice), [300, 600, 1200, 1800, 800]);
+  assert.deepEqual(b.makesOffer.map((o) => o.priceSpecification.minPrice), [300, 600, 1200, 1800, 800, 1500, 2500, 550, 3000, 4900]);
+  assert.match(b.description, /po wcześniejszym umówieniu/);
+  assert.equal(b.openingHoursSpecification, undefined, 'bez godzin – praca po umówieniu');
 });
 
 test('galeria: 7 realizacji na /realizacje, zdjęcia WebP z lazy loading, każde istnieje', () => {
@@ -91,9 +93,11 @@ test('sekcja aplikacji DetailDesk dla klientów + link do detaildesk.pl', () => 
   assert.match(h, /Rezerwacja w 1 minutę[\s\S]*Przypomnienie[\s\S]*Zdjęcia postępu[\s\S]*Auto gotowe/);
   assert.match(h, /class="sticky-cta btn gold" href="https:\/\/detaildesk\.pl\/arc-detailing"/);
   assert.match(h, /zadzwoń 691 192 432/);
-  assert.ok((h.match(/href="https:\/\/detaildesk\.pl\/"/g) || []).length >= 3, 'logo, tekst i stopka');
+  assert.ok((h.match(/href="https:\/\/detaildesk\.pl\/"/g) || []).length >= 2, 'logo i tekst w stopce');
+  const sec = h.slice(h.indexOf('id="aplikacja"'), h.indexOf('id="odbior"'));
+  assert.ok(!sec.includes('DetailDesk'), 'sekcja „Jak wygląda wizyta” bez DetailDesk (jest w stopce)');
   assert.ok(existsSync('dist/img/detaildesk-logo.svg'));
-  assert.match(html('realizacje/index.html'), /autorska aplikacja ARC dla studiów detailingowych/);
+  assert.match(html('realizacje/index.html'), /naszej autorskiej aplikacji dla studiów detailingowych/);
 });
 
 test('odbiór i dostawa: sekcja z 2 opcjami, strefy z ceną 50 zł, pytanie w FAQ', () => {
@@ -104,6 +108,29 @@ test('odbiór i dostawa: sekcja z 2 opcjami, strefy z ceną 50 zł, pytanie w FA
   assert.match(h, /<span>do 30 km<\/span><b>50 zł<\/b>/);
   assert.match(h, /<summary>Czy możecie odebrać auto\?<\/summary>/);
   assert.ok(lds(h).find((x) => x['@type'] === 'FAQPage').mainEntity.some((q) => q.name === 'Czy możecie odebrać auto?'));
+});
+
+test('pakiety, powłoki (3 poziomy), chemia, bony, ikony, DetailDesk w stopce', () => {
+  const h = html('index.html');
+  assert.match(h, /Pakiet<\/div><h3>Basic<\/h3>[\s\S]*od 550\u00a0zł/);
+  assert.match(h, /<h3>Premium<\/h3>[\s\S]*od 3\u00a0000\u00a0zł/);
+  assert.match(h, /<h3>ARC Signature<\/h3>[\s\S]*od 4\u00a0900\u00a0zł/);
+  for (const c of ['ADBL', 'Koch-Chemie', 'CarPro', 'Gyeon', 'Gtechniq', 'Labocosmetica']) assert.ok(h.includes(`<li>${c}</li>`), c);
+  assert.ok(h.indexOf('class="chem') > h.indexOf('id="efekty"') && h.indexOf('class="chem') < h.indexOf('id="uslugi"'), 'chemia pod realizacjami');
+  assert.match(h, /id="bony"[\s\S]*Bon na pakiet/);
+  assert.ok(!/[🚗🧍]/u.test(h), 'bez emoji w sekcji odbioru');
+  assert.ok(!h.includes('dd-note'), 'zdanie o DetailDesk tylko w stopce');
+  assert.match(h, /<div class="dd">[\s\S]*naszej autorskiej aplikacji/);
+  assert.match(h, /class="hero-media/);
+  assert.ok(!h.includes('id="opinie"'), 'bez sekcji opinii');
+  const z = html('zabezpieczenie-lakieru-plonsk/index.html');
+  assert.match(z, /<div class="tier-name">Start<\/div><h3>CarPro CQuartz UK 3\.0<\/h3>[\s\S]*do 2 lat[\s\S]*od 800/);
+  assert.match(z, /tier rv featured[\s\S]*Najczęściej wybierana[\s\S]*Gyeon Q² Syncro EVO[\s\S]*do 50 miesięcy \/ 50 000 km[\s\S]*od 1\u00a0500/);
+  assert.match(z, /ARC Signature<\/div><h3>Gtechniq Crystal Serum Light \+ EXO v5<\/h3>[\s\S]*do 5 lat[\s\S]*od 2\u00a0500/);
+  assert.ok(z.includes('Trwałość deklarowana przez producenta, przy regularnej pielęgnacji i corocznym przeglądzie powłoki w ARC.'));
+  for (const f of ['index.html', 'zabezpieczenie-lakieru-plonsk/index.html']) assert.ok(!/gwarancj/i.test(html(f)), 'bez słowa „gwarancja” – ' + f);
+  const ids = C.SERVICES.filter((s) => s.group === 'powloka').map((s) => [s.id, s.price]);
+  assert.deepEqual(ids, [['ceramika', 800], ['ceramika-premium', 1500], ['ceramika-signature', 2500]]);
 });
 
 test('mapa witryny z usługami i realizacjami, robots, CNAME', () => {
