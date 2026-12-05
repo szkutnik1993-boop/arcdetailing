@@ -249,19 +249,27 @@ section{padding:72px 0}
 .bars.go .bar-track i{width:var(--w)}
 
 /* konfigurator: sylwetka auta */
-.carsvg{display:block;width:100%;height:auto;margin:12px 0 4px}
-.carsvg .v{opacity:0;transition:opacity .4s}
-.carsvg[data-size="small"] .v-small,.carsvg[data-size="sedan"] .v-sedan,.carsvg[data-size="suv"] .v-suv{opacity:1}
-.carsvg .p-paint{fill:#1e1e1e;stroke:#4d4d4d;stroke-width:1.5;transition:fill .35s,stroke .35s,filter .35s}
-.carsvg .p-glass{fill:#141b22;stroke:#3a3a3a;transition:fill .35s,stroke .35s}
-.carsvg .p-int{fill:#2b2b2b;transition:fill .35s}
-.carsvg .arch{fill:var(--card)}
-.carsvg .p-wheel{fill:#101010;stroke:#4d4d4d;stroke-width:3;transition:stroke .35s}
-.carsvg .rim{fill:#3a3a3a;transition:fill .35s}
-.carsvg.hl-paint .p-paint{fill:rgba(216,182,100,.16);stroke:var(--gold);filter:drop-shadow(0 0 6px rgba(216,182,100,.45))}
-.carsvg.hl-glass .p-glass{fill:rgba(140,195,235,.32);stroke:#9cc8ef}
-.carsvg.hl-int .p-int{fill:var(--gold)}
-.carsvg.hl-wheel .p-wheel{stroke:var(--gold)}.carsvg.hl-wheel .rim{fill:var(--gold)}
+.carsvg{display:block;width:100%;height:auto;margin:10px 0 4px;overflow:visible}
+.carsvg .v{opacity:0;transform:translateY(4px) scale(.97);transform-origin:200px 136px;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.carsvg[data-size="small"] .v-small,.carsvg[data-size="sedan"] .v-sedan,.carsvg[data-size="suv"] .v-suv{opacity:1;transform:none}
+.carsvg .shadow{fill:url(#shadow-cfg)}
+.carsvg .body{fill:rgba(216,182,100,.03);stroke:url(#gold-cfg);stroke-width:1.6;stroke-linejoin:round;transition:fill .35s,stroke-width .35s,filter .35s}
+.carsvg .ln{fill:none;stroke:rgba(216,182,100,.35);stroke-width:.8}
+.carsvg .p-glass path{fill:rgba(216,182,100,.05);stroke:url(#gold-cfg);stroke-width:1.1;transition:fill .35s,filter .35s}
+.carsvg .p-int path{fill:none;stroke:rgba(216,182,100,.45);stroke-width:1;transition:fill .35s,stroke .35s,filter .35s}
+.carsvg .lamp-h,.carsvg .lamp-t{fill:none;stroke:#f0d58f;stroke-width:1}
+.carsvg .tire{fill:#0b0b0b;stroke:url(#gold-cfg);stroke-width:1.5;transition:filter .35s}
+.carsvg .rim{fill:none;stroke:rgba(216,182,100,.6);stroke-width:1}
+.carsvg .spokes{fill:none;stroke:#d8b664;stroke-width:1;stroke-linejoin:round;transition:fill .35s}
+.carsvg .hub{fill:#d8b664}
+.carsvg .shine{fill:url(#shine-cfg);transform:translateX(0) skewX(-20deg)}
+.live .carsvg .v .shine{animation:car-sh 6s ease-in-out 1s infinite}
+@keyframes car-sh{0%,10%{transform:translateX(0) skewX(-20deg)}45%,100%{transform:translateX(560px) skewX(-20deg)}}
+.carsvg.hl-paint .body{fill:rgba(216,182,100,.09);stroke-width:2.2;filter:drop-shadow(0 0 4px rgba(216,182,100,.8))}
+.carsvg.hl-glass .p-glass path{fill:rgba(216,182,100,.2);filter:drop-shadow(0 0 3px rgba(216,182,100,.8))}
+.carsvg.hl-int .p-int path{fill:rgba(216,182,100,.45);stroke:#f0d58f;filter:drop-shadow(0 0 3px rgba(216,182,100,.8))}
+.carsvg.hl-wheel .tire{filter:drop-shadow(0 0 4px rgba(216,182,100,.9))}
+.carsvg.hl-wheel .spokes{fill:#e9c878;stroke:#e9c878}
 .parts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .parts span{font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid #2f2f2f;color:#6f6c65;transition:all .3s}
 .parts span.on{border-color:var(--gold);color:var(--gold);background:var(--goldsoft)}
