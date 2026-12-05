@@ -88,8 +88,10 @@ test('opinie ukryte, dopóki lista pusta; przycisk „Zobacz opinie w Google” 
 test('sekcja aplikacji DetailDesk dla klientów + link do detaildesk.pl', () => {
   const h = html('index.html');
   assert.match(h, /id="aplikacja"/);
-  assert.match(h, /Twoje auto pod kontrolą/);
-  assert.ok((h.match(/href="https:\/\/detaildesk\.pl\/"/g) || []).length >= 3, 'logo, przycisk i stopka');
+  assert.match(h, /Rezerwacja w 1 minutę[\s\S]*Przypomnienie[\s\S]*Zdjęcia postępu[\s\S]*Auto gotowe/);
+  assert.match(h, /class="sticky-cta btn gold" href="https:\/\/detaildesk\.pl\/arc-detailing"/);
+  assert.match(h, /zadzwoń 691 192 432/);
+  assert.ok((h.match(/href="https:\/\/detaildesk\.pl\/"/g) || []).length >= 3, 'logo, tekst i stopka');
   assert.ok(existsSync('dist/img/detaildesk-logo.svg'));
   assert.match(html('realizacje/index.html'), /autorska aplikacja ARC dla studiów detailingowych/);
 });

@@ -46,12 +46,13 @@ const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'Breadcr
 // ---------- układ ----------
 const header = () => `<header class="top"><div class="wrap">
   <a class="logo" href="/"><img src="/img/arc-emblem-96.webp" width="48" height="48" alt=""><span><b>ARC <span>DETAILING</span></b><small>PŁOŃSK</small></span></a>
-  <nav class="nav" aria-label="Menu"><a href="/realizacje/">Efekty</a><a href="/#wycena">Wycena online</a><a href="/#aplikacja">Aplikacja</a><a href="/#dojazd">Dojazd</a><a href="/#kontakt">Kontakt</a></nav>
+  <nav class="nav" aria-label="Menu"><a href="/realizacje/">Efekty</a><a href="/#wycena">Wycena online</a><a href="/#aplikacja">Jak to działa</a><a href="/#dojazd">Dojazd</a><a href="/#kontakt">Kontakt</a></nav>
   <a class="tel" href="tel:${BIZ.phoneIntl}"><small>KONTAKT</small><b>${BIZ.phone}</b></a>
-  <a class="btn gold sm" href="${BOOKING_URL}">Umów</a>
+  <a class="btn gold sm" href="${BOOKING_URL}">Zarezerwuj</a>
 </div></header>`;
 
-const footer = () => `<footer><div class="wrap">
+const footer = () => `<a class="sticky-cta btn gold" href="${BOOKING_URL}" data-sticky>Zarezerwuj termin</a>
+<footer><div class="wrap">
   <nav aria-label="Usługi">${SERVICE_PAGES.map((p) => `<a href="/${p.slug}/">${esc(p.nav)}</a>`).join('')}<a href="/realizacje/">Realizacje</a><a href="/#wycena">Wycena online</a><a href="${BOOKING_URL}">Rezerwacja</a></nav>
   <div><b style="color:var(--text)">ARC Detailing Płońsk</b> · Arcelin koło Płońska · <a href="tel:${BIZ.phoneIntl}">${BIZ.phone}</a> · <a href="mailto:${BIZ.email}">${BIZ.email}</a> · <a href="${BIZ.instagram}" rel="noopener">Instagram</a> · <a href="/prywatnosc/">Prywatność</a></div>
   <div class="dd">Rezerwacje obsługuje <a href="https://detaildesk.pl/" rel="noopener">DetailDesk</a> – autorska aplikacja ARC dla studiów detailingowych</div>
@@ -132,8 +133,9 @@ function home() {
     <p class="kicker">ARC Detailing · Płońsk / Arcelin i okolice</p>
     <h1>Detailing samochodowy w Płońsku. <em>Korekta, ochrona i wnętrze.</em></h1>
     <p class="lead">Korekta i polerowanie lakieru. Powłoki ceramiczne i inne zabezpieczenia. Detailing wnętrza. Dobierz zakres do swojego auta i poznaj orientacyjną cenę.</p>
-    <div class="cta-row"><a class="btn gold" href="#wycena">Wyceniam swoje auto ↓</a><a class="btn ghost" href="${BOOKING_URL}">Ustalmy termin</a></div>
+    <div class="cta-row"><a class="btn gold" href="${BOOKING_URL}">Zarezerwuj termin →</a><a class="btn ghost" href="#wycena">Wyceniam swoje auto ↓</a></div>
     <p class="note">Sprawdź orientacyjny koszt w około minutę. Bez konta i bez zobowiązań. ${FINAL_NOTE}.</p>
+    ${`<p class="alt">albo: <a href="tel:${BIZ.phoneIntl}">zadzwoń ${BIZ.phone}</a> · <a href="${BIZ.whatsapp}" rel="noopener">WhatsApp</a></p>`}
   </div>
   <div class="hero-emblem"><img src="/img/arc-emblem-520.webp" width="520" height="520" alt="Logo ARC Detailing Płońsk – Clean &amp; Slick" fetchpriority="high"><p>PRECYZJA W KAŻDYM DETALU</p></div>
 </div>
@@ -191,18 +193,16 @@ ${rev.section}
 </div></section>
 
 <section id="aplikacja" class="sec-line"><div class="wrap">
-  <div class="rv"><p class="kicker">Aplikacja ARC dla klientów</p><h2>Twoje auto pod kontrolą – <em>od rezerwacji do odbioru.</em></h2><p class="lead">Rezerwacje i zlecenia prowadzimy w DetailDesk – naszej autorskiej aplikacji dla studiów detailingowych. Dzięki niej wiesz, co dzieje się z Twoim autem, bez dzwonienia.</p></div>
-  <div class="feats">
-    <div class="feat rv"><b>01</b><h3>Rezerwacja online</h3><p>Wybierasz usługi i proponujesz termin. Potwierdzenie przychodzi e-mailem razem z plikiem do kalendarza.</p></div>
-    <div class="feat rv" style="--d:.06s"><b>02</b><h3>Przypomnienie dzień przed</h3><p>Dzień przed wizytą dostajesz e-mail z terminem – nic nie wypadnie Ci z głowy.</p></div>
-    <div class="feat rv" style="--d:.12s"><b>03</b><h3>Postęp prac na żywo</h3><p>Własny link do zlecenia: status i zdjęcia z kolejnych etapów – mycie, korekta, zabezpieczenie.</p></div>
-    <div class="feat rv" style="--d:.18s"><b>04</b><h3>„Auto gotowe”</h3><p>E-mail z kwotą i zaproszeniem po odbiór. Protokół przyjęcia auta dostajesz w PDF.</p></div>
-  </div>
-  <div class="dd-strip rv">
-    <a href="https://detaildesk.pl/" rel="noopener" aria-label="DetailDesk – aplikacja dla studiów detailingowych"><img src="/img/detaildesk-logo.svg" width="187" height="32" alt="DetailDesk" loading="lazy"></a>
-    <p><b>Masz studio detailingowe lub myjnię?</b> DetailDesk powstał na bazie codziennej pracy w ARC: rezerwacje online, protokół przyjęcia, kalendarz i finanse w telefonie. 30 dni za darmo.</p>
-    <a class="btn ghost sm" href="https://detaildesk.pl/" rel="noopener">Poznaj DetailDesk →</a>
-  </div>
+  <div class="rv"><p class="kicker">Jak wygląda wizyta w ARC</p><h2>Od rezerwacji do odbioru – <em>wszystko w telefonie.</em></h2><p class="lead">Umawiasz się online, a my informujemy Cię na każdym etapie. Bez dzwonienia i bez czekania na odpowiedź.</p></div>
+  <ol class="journey">
+    <li class="rv"><b>1</b><h3>Rezerwacja w 1 minutę</h3><p>Wybierasz usługi i proponujesz termin. Potwierdzenie dostajesz e-mailem razem z plikiem do kalendarza.</p></li>
+    <li class="rv" style="--d:.06s"><b>2</b><h3>Przypomnienie</h3><p>Dzień przed wizytą przypominamy o terminie – nic nie wypadnie Ci z głowy.</p></li>
+    <li class="rv" style="--d:.12s"><b>3</b><h3>Zdjęcia postępu</h3><p>Na stronie swojego zlecenia widzisz status i zdjęcia z kolejnych etapów pracy.</p></li>
+    <li class="rv" style="--d:.18s"><b>4</b><h3>„Auto gotowe”</h3><p>E-mail z kwotą i zaproszeniem po odbiór. Protokół przyjęcia auta w PDF.</p></li>
+  </ol>
+  <div class="cta-row rv" style="margin-top:26px"><a class="btn gold" href="${BOOKING_URL}">Zarezerwuj termin →</a></div>
+  ${`<p class="alt">albo: <a href="tel:${BIZ.phoneIntl}">zadzwoń ${BIZ.phone}</a> · <a href="${BIZ.whatsapp}" rel="noopener">WhatsApp</a></p>`}
+  <p class="dd-note rv"><a href="https://detaildesk.pl/" rel="noopener"><img src="/img/detaildesk-logo.svg" width="94" height="16" alt="DetailDesk" loading="lazy"></a><span>Rezerwacje działają w <a href="https://detaildesk.pl/" rel="noopener">DetailDesk</a> – naszej autorskiej aplikacji dla studiów detailingowych.</span></p>
 </div></section>
 
 <section id="dojazd" class="sec-line"><div class="wrap visit">
@@ -239,6 +239,7 @@ function servicePage(p) {
 <section class="svc-hero" style="padding:0"><div class="wrap">
   <div><p class="kicker">${esc(p.kicker)}</p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>
   <div class="cta-row"><a class="btn gold" href="${book}">Ustalmy termin →</a><a class="btn ghost" href="/#wycena">${esc(p.cta)}</a></div>
+  ${`<p class="alt">albo: <a href="tel:${BIZ.phoneIntl}">zadzwoń ${BIZ.phone}</a> · <a href="${BIZ.whatsapp}" rel="noopener">WhatsApp</a></p>`}
   <p class="note">${p.prices.filter((x) => x.from).map((x) => `${esc(x.name.split(' · ')[0])} od ${zl(x.from)}`).join(' · ')}. ${FINAL_NOTE}.</p></div>
   ${real ? `<figure class="real" style="margin:0">${slider(real)}<figcaption><p class="hint">‹ Przeciągnij, żeby zobaczyć efekt ›</p><p>${esc(p.realNote)}</p></figcaption></figure>` : ''}
 </div></section>

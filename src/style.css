@@ -30,7 +30,7 @@ button{font:inherit;color:inherit}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
 .btn:active{transform:scale(.98)}
 .btn.sm{min-height:42px;padding:0 16px;font-size:14px}
-.top .btn.sm{display:none}
+.top .btn.sm{display:inline-flex}
 
 /* typografia */
 .kicker{color:var(--gold);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;margin:0 0 14px}
@@ -143,16 +143,18 @@ section{padding:72px 0}
 .review .stars{color:var(--gold);letter-spacing:2px}
 .review blockquote{margin:10px 0;color:#d6d3cb}
 
-/* aplikacja DetailDesk */
-.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
-.feat b{display:block;color:var(--gold);font-size:22px;font-weight:900;margin-bottom:6px}
-.feat p{margin:0;color:#c9c6be;font-size:15px}
-.dd-strip{display:flex;align-items:center;gap:22px;margin-top:22px;padding:20px 22px;border:1px solid rgba(216,182,100,.45);border-radius:10px;background:radial-gradient(120% 160% at 100% 0%,rgba(216,182,100,.12),transparent 60%),var(--card)}
-.dd-strip img{height:32px;width:auto;flex:none}
-.dd-strip p{margin:0;flex:1;color:#c9c6be;font-size:15px}
-.dd-strip p b{color:var(--text)}
-.dd-strip .btn{flex:none}
+/* jak wygląda wizyta */
+.journey{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.journey li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.journey li b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#16120a;font-size:18px;font-weight:900;margin-bottom:12px}
+.journey li p{margin:0;color:#c9c6be;font-size:15px}
+.journey li:not(:last-child)::after{content:'→';position:absolute;right:-14px;top:28px;color:var(--gold);font-weight:900;font-size:18px;z-index:1}
+.alt{margin:12px 0 0;font-size:15px;color:var(--muted)}
+.alt a{color:#d6d3cb}
+.dd-note{display:flex;align-items:center;gap:10px;margin:26px 0 0;font-size:13px;color:var(--muted)}
+.dd-note img{height:16px;width:auto;opacity:.85}
+.dd-note a{color:var(--muted)}
+.sticky-cta{display:none}
 
 /* dojazd */
 .visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}
@@ -200,12 +202,15 @@ footer a{color:#cfccc4}
 
 @media (max-width:900px){
   .nav,.tel{display:none}
-  .top .btn.sm{display:inline-flex}
+  .top .btn.sm{display:none}
+  .sticky-cta{display:flex;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;min-height:56px;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .3s ease,opacity .3s ease}
+  .sticky-cta.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+  body{padding-bottom:90px}
+  .journey{grid-template-columns:1fr}
+  .journey li:not(:last-child)::after{content:'↓';right:auto;left:30px;top:auto;bottom:-15px}
   .hero .wrap,.svc-hero .wrap,.cfg,.visit,.contact,.two{grid-template-columns:1fr}
   .hero-emblem{display:none}
   .gal,.cards,.reviews{grid-template-columns:1fr}
-  .feats{grid-template-columns:1fr 1fr}
-  .dd-strip{flex-direction:column;align-items:flex-start}
   .nav{gap:18px}
   .proc{grid-template-columns:1fr 1fr}
   .prices{grid-template-columns:1fr}
@@ -217,7 +222,6 @@ footer a{color:#cfccc4}
 @media (max-width:520px){
   .fields{grid-template-columns:1fr}
   .proc{grid-template-columns:1fr}
-  .feats{grid-template-columns:1fr}
   .logo b{font-size:16px}
   .logo img{width:42px;height:42px}
   .top .wrap{gap:10px}

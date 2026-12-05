@@ -36,6 +36,10 @@
     }, { threshold: 0.6 });
   });
 
+  // przyklejony „Zarezerwuj termin” (telefon) – chowa się przy stopce
+  var sticky = document.querySelector('[data-sticky]'), foot = document.querySelector('footer');
+  if (sticky && foot && hasIO) new IntersectionObserver(function (es) { sticky.classList.toggle('hide', es[0].isIntersecting); }).observe(foot);
+
   // mapa (OpenStreetMap) – ładowana dopiero, gdy sekcja jest blisko
   $$('[data-map]').forEach(function (m) {
     onView(m, function () {
