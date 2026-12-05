@@ -62,7 +62,7 @@ const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'Breadcr
 
 // ---------- układ ----------
 const header = () => `<header class="top"><div class="wrap">
-  <a class="logo" href="/"><img src="/img/arc-emblem-96.webp" width="48" height="48" alt=""><span><b>ARC <span>DETAILING</span></b><small>PŁOŃSK</small></span></a>
+  <a class="logo" href="/"><span class="em"><img src="/img/arc-emblem-96.webp" width="48" height="48" alt=""></span><span><b>ARC <span>DETAILING</span></b><small>PŁOŃSK</small></span></a>
   <nav class="nav" aria-label="Menu"><a href="/realizacje/">Efekty</a><a href="/#wycena">Wycena online</a><a href="/#aplikacja">Jak to działa</a><a href="/#dojazd">Dojazd</a><a href="/#kontakt">Kontakt</a></nav>
   <a class="tel" href="tel:${BIZ.phoneIntl}"><small>KONTAKT</small><b>${BIZ.phone}</b></a>
   <a class="btn gold sm" href="${BOOKING_URL}">Zarezerwuj</a>
