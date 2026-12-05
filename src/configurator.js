@@ -5,6 +5,29 @@
   if (!D || !root) return;
   var S = { step: 1, sizeId: 'sedan', serviceIds: [], addonIds: [], make: '', model: '' };
   var steps = Array.prototype.slice.call(root.querySelectorAll('.cfg-step'));
+  // które części auta obejmuje usługa (podświetlenie na sylwetce)
+  var PARTS = {
+    'mycie': ['paint', 'wheel'], 'mycie-wosk': ['paint', 'wheel'], 'mycie-sealant': ['paint', 'wheel'],
+    'wnetrze': ['int'], 'tapicerka': ['int'],
+    'one-step': ['paint'], 'two-step': ['paint'], 'ceramika': ['paint'], 'ceramika-premium': ['paint'], 'ceramika-signature': ['paint'],
+    'pakiet-basic': ['paint', 'wheel'], 'pakiet-standard': ['paint', 'wheel', 'int'], 'pakiet-premium': ['paint', 'wheel', 'glass', 'int'],
+    'upgrade-gyeon': ['paint'], 'upgrade-gtechniq': ['paint'],
+    'glass-front': ['glass'], 'glass-all': ['glass'], 'lights': ['paint'], 'lights-ppf': ['paint'],
+  };
+  // cena liczona animowanym licznikiem
+  var exactTotal = false, reduceM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, shown = 0, raf = 0;
+  function countTo(target) {
+    var el = document.querySelector('[data-total]');
+    cancelAnimationFrame(raf);
+    if (target === null) { shown = 0; el.textContent = '–'; return; }
+    if (reduceM || !shown) { shown = target; el.textContent = (exactTotal ? '' : 'od ') + zl(target); return; }
+    var from = shown, t0 = performance.now();
+    (function step(t) {
+      var k = Math.min(1, (t - t0) / 450), v = Math.round(from + (target - from) * (1 - Math.pow(1 - k, 3)));
+      el.textContent = (exactTotal ? '' : 'od ') + zl(v); shown = v;
+      if (k < 1) raf = requestAnimationFrame(step);
+    })(t0);
+  }
   var $ = function (s) { return root.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
 
@@ -18,7 +41,7 @@
     $$('[data-svc]').forEach(function (b) {
       var id = b.getAttribute('data-svc'), s = D.SERVICES.filter(function (x) { return x.id === id; })[0];
       b.setAttribute('aria-pressed', S.serviceIds.indexOf(id) >= 0);
-      b.querySelector('.p').textContent = 'od ' + zl(roundTo(s.price * q.size.mult));
+      b.querySelector('.p').textContent = (s.requires ? '+' : s.sizePrices ? '' : 'od ') + zl(svcPrice(s, q.size));
     });
     $$('[data-addon]').forEach(function (b) { b.setAttribute('aria-pressed', S.addonIds.indexOf(b.getAttribute('data-addon')) >= 0); });
     // podsumowanie
@@ -27,7 +50,18 @@
       ? q.lines.map(function (l) { return '<li><span>' + l.name + '</span><span>' + zl(l.price) + '</span></li>'; }).join('')
       : '<li class="empty">Wybierz usługi – cena pojawi się tutaj.</li>';
     document.querySelector('[data-sum-size]').textContent = q.size.name + (S.make || S.model ? ' · ' + (S.make + ' ' + S.model).trim() : '');
-    document.querySelector('[data-total]').textContent = q.lines.length ? 'od ' + zl(q.total) : '–';
+    exactTotal = q.exact; countTo(q.lines.length ? q.total : null);
+    // sylwetka: rozmiar auta i podświetlone części
+    var svg = document.querySelector('[data-carsvg]');
+    if (svg) {
+      svg.setAttribute('data-size', S.sizeId);
+      var parts = {};
+      S.serviceIds.concat(S.addonIds).forEach(function (id) { (PARTS[id] || []).forEach(function (p) { parts[p] = 1; }); });
+      ['paint', 'wheel', 'glass', 'int'].forEach(function (p) {
+        svg.classList.toggle('hl-' + p, !!parts[p]);
+        var chip = document.querySelector('[data-part="' + p + '"]'); if (chip) chip.classList.toggle('on', !!parts[p]);
+      });
+    }
     // nawigacja
     var next = $('[data-next]'), back = $('[data-back]');
     back.style.visibility = S.step > 1 ? 'visible' : 'hidden';

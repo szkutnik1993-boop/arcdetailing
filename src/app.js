@@ -60,6 +60,35 @@
     if (hasIO) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; play(); }, { threshold: 0.35 }).observe(jr.parentNode);
   }
 
+  // lampa inspekcyjna: palec/kursor jak latarka; przełącznik przed/po; raz krótki „przelot” lampy po wejściu w widok
+  var lamp = document.querySelector('[data-lamp]');
+  if (lamp) {
+    var setL = function (x, y) { lamp.style.setProperty('--x', x + '%'); lamp.style.setProperty('--y', y + '%'); };
+    var fromEv = function (e) { var r = lamp.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e; setL(Math.max(0, Math.min(100, ((pt.clientX - r.left) / r.width) * 100)), Math.max(0, Math.min(100, ((pt.clientY - r.top) / r.height) * 100))); lamp.dataset.touched = '1'; };
+    lamp.addEventListener('pointermove', fromEv);
+    lamp.addEventListener('touchmove', function (e) { fromEv(e); e.preventDefault(); }, { passive: false });
+    $$('[data-lamp-state]').forEach(function (bt) {
+      bt.addEventListener('click', function () {
+        var po = bt.getAttribute('data-lamp-state') === 'po';
+        $$('[data-lamp-state]').forEach(function (x) { x.setAttribute('aria-pressed', x === bt); });
+        $$('[data-lamp-img]').forEach(function (im) { im.src = '/img/realizacje/korekta-czarnego-lakieru-' + (po ? 'po' : 'przed') + '-900.webp'; });
+        document.querySelector('[data-lamp-tag]').textContent = po ? 'PO KOREKCIE' : 'PRZED KOREKTĄ';
+      });
+    });
+    if (!reduce) onView(lamp, function () {
+      var t0 = performance.now();
+      (function fly(t) {
+        if (lamp.dataset.touched) return;
+        var k = Math.min(1, (t - t0) / 2600);
+        setL(50 + Math.sin(k * Math.PI * 2) * 32, 45 + Math.sin(k * Math.PI * 4) * 18);
+        if (k < 1) requestAnimationFrame(fly);
+      })(t0);
+    }, { threshold: 0.5 });
+  }
+
+  // krople wody i paski trwałości – startują po wejściu w widok
+  $$('[data-beads], [data-bars]').forEach(function (el) { if (reduce) el.classList.add('go'); else onView(el, function () { el.classList.add('go'); }, { threshold: 0.35 }); });
+
   // liczniki („do 5 lat ochrony”)
   $$('[data-count]').forEach(function (el) {
     var to = +el.getAttribute('data-count');

@@ -5,13 +5,24 @@ export function roundTo(value, step = 10) {
   return Math.round(v / step) * step;
 }
 
+// Cena usługi dla rozmiaru auta: dokładna cena z cennika (sizePrices) albo cena bazowa × mnożnik
+export function svcPrice(s, size) {
+  const fixed = s.sizePrices && Number(s.sizePrices[size.id]);
+  return fixed > 0 ? fixed : roundTo(s.price * size.mult);
+}
+
 export function quote({ sizeId, serviceIds = [], addonIds = [] }, { SIZES, SERVICES, ADDONS }) {
   const size = SIZES.find((s) => s.id === sizeId) || SIZES[0];
   const lines = [
-    ...SERVICES.filter((s) => serviceIds.includes(s.id)).map((s) => ({ id: s.id, name: s.name, price: roundTo(s.price * size.mult) })),
-    ...ADDONS.filter((a) => addonIds.includes(a.id)).map((a) => ({ id: a.id, name: a.name, price: a.price, addon: true })),
+    ...SERVICES.filter((s) => serviceIds.includes(s.id)).map((s) => ({ id: s.id, name: s.name, price: svcPrice(s, size), exact: !!s.sizePrices })),
+    ...ADDONS.filter((a) => addonIds.includes(a.id)).map((a) => ({ id: a.id, name: a.name, price: a.price, addon: true, exact: true })),
   ];
-  return { size, lines, total: lines.reduce((t, l) => t + l.price, 0) };
+  // zmiana powłoki w pakiecie: jedna pozycja „Pakiet Premium – …” z pełną ceną
+  for (const s of SERVICES.filter((x) => x.joined && serviceIds.includes(x.id))) {
+    const up = lines.find((l) => l.id === s.id), base = lines.find((l) => l.id === s.requires);
+    if (up && base) { base.name = s.joined; base.price += up.price; lines.splice(lines.indexOf(up), 1); }
+  }
+  return { size, lines, total: lines.reduce((t, l) => t + l.price, 0), exact: lines.length > 0 && lines.every((l) => l.exact) };
 }
 
 // Wybór w grupie wyklucza się (np. One Step / Two Step, warianty mycia)

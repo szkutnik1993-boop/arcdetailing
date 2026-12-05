@@ -30,6 +30,35 @@ const heroMedia = () => HERO_VIDEO
     : '<div class="hero-media" data-placeholder="hero.mp4 / hero.webp"><img src="/img/arc-emblem-520.webp" width="520" height="520" alt="Logo ARC Detailing Płońsk – Clean &amp; Slick" fetchpriority="high"><p>PRECYZJA W KAŻDYM DETALU</p></div>';
 const coatingCards = () => `<div class="tiers">${COATINGS.map((c, i) => `<div class="tier rv${c.featured ? ' featured' : ''}" style="--d:${i * 0.08}s">${c.featured ? '<span class="badge">Najczęściej wybierana</span>' : ''}<div class="tier-name">${esc(c.tier)}</div><h3>${esc(c.product)}</h3><p class="muted">${esc(c.desc)}</p><div class="dur">Deklarowana trwałość: <b>${esc(c.durability)}</b></div><div class="amt">od ${zl(c.from)}</div><a class="btn ${c.featured ? 'gold' : 'ghost'} sm" href="${bookingLink({ uslugi: c.id })}">Zarezerwuj</a></div>`).join('')}</div><p class="fine rv">${esc(COATING_NOTE)}</p>`;
 
+const LAMP_HTML = () => `<section class="sec-line" id="lampa"><div class="wrap">
+  <div class="rv"><p class="kicker">Lampa inspekcyjna</p><h2>Zobacz to, co widzimy <em>pod lampą.</em></h2><p class="lead">W zwykłym świetle rysy łatwo przeoczyć. Przesuń palcem lub kursorem po lakierze, żeby poświecić lampą – a potem przełącz na stan po korekcie. Zdjęcia z naszej realizacji.</p></div>
+  <div class="lamp-wrap rv">
+    <div class="lamp" data-lamp style="--x:50%;--y:45%">
+      <img class="lamp-dark" data-lamp-img src="/img/realizacje/korekta-czarnego-lakieru-przed-900.webp" width="900" height="1200" alt="Czarny lakier przed korektą w świetle lampy inspekcyjnej" loading="lazy" decoding="async">
+      <img class="lamp-lit" data-lamp-img src="/img/realizacje/korekta-czarnego-lakieru-przed-900.webp" width="900" height="1200" alt="" loading="lazy" decoding="async">
+      <span class="lamp-tag" data-lamp-tag>PRZED KOREKTĄ</span>
+    </div>
+    <div class="lamp-side">
+      <div class="seg" role="group" aria-label="Stan lakieru">
+        <button type="button" data-lamp-state="przed" aria-pressed="true">Przed korektą</button>
+        <button type="button" data-lamp-state="po" aria-pressed="false">Po korekcie</button>
+      </div>
+      <p class="muted">Ten sam fragment czarnego lakieru. Przed korektą lampa wyciąga swirle i rysy po myciu, po korekcie odbicie jest czyste i głębokie.</p>
+      <a class="btn gold sm" href="${bookingLink({ uslugi: 'one-step' })}">Zarezerwuj korektę</a>
+    </div>
+  </div>
+</div></section>
+`;
+const DROPS_HTML = () => `<section class="sec-line" id="hydrofobowosc"><div class="wrap">
+  <div class="rv"><p class="kicker">Efekt powłoki</p><h2>Woda się perli <em>i spływa.</em></h2><p class="lead">Powłoka ceramiczna sprawia, że woda zbiera się w krople i spływa, zabierając część brudu. Poniżej porównanie deklarowanej trwałości naszych powłok.</p></div>
+  <div class="beads rv" data-beads aria-hidden="true">${Array.from({ length: 16 }, (_, i) => `<i style="--x:${(i * 41 + 7) % 93 + 2}%;--y:${(i * 29 + 11) % 62 + 5}%;--s:${8 + ((i * 7) % 14)}px;--d:${((i * 13) % 10) / 10}s;--f:${18 + ((i * 11) % 60)}px"></i>`).join('')}</div>
+  <div class="bars" data-bars>
+    ${[['CarPro CQuartz UK 3.0', 'do 2 lat', 24], ['Gyeon Q² Syncro EVO', 'do 50 miesięcy / 50 000 km', 50], ['Gtechniq CSL + EXO v5', 'do 5 lat', 60]].map(([n, t, m], i) => `<div class="dbar rv" style="--d:${i * 0.08}s"><div class="bar-head"><span>${esc(n)}</span><b>${esc(t)}</b></div><div class="bar-track"><i style="--w:${Math.round((m / 60) * 100)}%"></i></div></div>`).join('')}
+    <p class="fine">${esc(COATING_NOTE)}</p>
+  </div>
+</div></section>
+`;
+
 const BUSINESS_ID = `${SITE}/#arc`;
 const business = {
   '@context': 'https://schema.org',
@@ -160,8 +189,8 @@ function home() {
 
 <section id="wycena"><div class="wrap">
   <div class="rv"><p class="kicker">Konfigurator ARC</p><h2>Twoje auto. <em>Twój pakiet.</em></h2><p class="lead">Bez zobowiązań. Bez konta. Na końcu od razu wybierzesz termin.</p></div>
-  <div class="packs">${PACKAGES.map((p, i) => `<div class="pack rv${p.featured ? ' featured' : ''}" style="--d:${i * 0.08}s">${p.featured ? '<span class="badge">Najczęściej wybierany</span>' : ''}<div class="tier-name">Pakiet</div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.tagline)}</p><ul>${p.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${p.upgrades ? `<div class="upg"><b>Ulepszenie powłoki:</b> ${p.upgrades.map((u) => `${esc(u.name)} <span>+${zl(u.price)}</span>`).join(' · ')}</div>` : ''}<div class="amt">od ${zl(packPrice(p))}</div><div class="pack-btns"><a class="btn ${p.featured ? 'gold' : 'ghost'} sm" href="${bookingLink({ uslugi: p.id })}">Zarezerwuj pakiet</a><button type="button" class="link" data-pack="${p.id}">Dopasuj w konfiguratorze ↓</button></div></div>`).join('')}</div>
-  <p class="fine rv" style="margin-top:10px">Ceny dla małego auta, większe proporcjonalnie. ${FINAL_NOTE}.</p>
+  <div class="packs">${PACKAGES.map((p, i) => `<div class="pack rv${p.featured ? ' featured' : ''}" style="--d:${i * 0.08}s">${p.featured ? '<span class="badge">Najczęściej wybierany</span>' : ''}<div class="tier-name">Pakiet</div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.tagline)}</p><ul>${p.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${p.coatings ? `<div class="upg"><b>Wybierz powłokę:</b><ul class="coat-opts">${p.coatings.map((x) => `<li><a href="${bookingLink({ uslugi: x.book })}"><span>${esc(x.name)}<small>${esc(x.note)}</small></span><b>od ${zl(x.price)}</b></a></li>`).join('')}</ul><p class="fine">${esc(COATING_NOTE)}</p></div>` : ''}<div class="amt">od ${zl(packPrice(p))}</div><div class="pack-btns"><a class="btn ${p.featured ? 'gold' : 'ghost'} sm" href="${bookingLink({ uslugi: p.id })}">Zarezerwuj pakiet</a><button type="button" class="link" data-pack="${p.id}">Dopasuj w konfiguratorze ↓</button></div></div>`).join('')}</div>
+  <p class="fine rv" style="margin-top:10px">Ceny „od” dla sedana / kombi – dokładną cenę dla Twojego auta pokaże konfigurator. ${FINAL_NOTE}.</p>
   <div class="cfg" data-cfg>
     <div class="cfg-main rv">
       <div class="cfg-head"><span data-stepno>Krok 1 z 4</span><span data-steptitle>Twoje auto</span></div>
@@ -188,7 +217,7 @@ function home() {
       </div>
       <div class="cfg-nav"><button type="button" class="btn ghost" data-back>← Wstecz</button><button type="button" class="btn gold" data-next>Dalej →</button></div>
     </div>
-    <aside class="sum rv" style="--d:.1s" aria-live="polite"><small>Twój pakiet ARC</small><div class="muted" data-sum-size style="font-size:14px;margin-top:4px">Sedan / kombi</div><ul data-sum></ul><div class="total"><span>Cena orientacyjna</span><b data-total>–</b></div><p class="final">${FINAL_NOTE}. Najpierw ustalamy zakres, potem dbamy o detale.</p></aside>
+    <aside class="sum rv" style="--d:.1s" aria-live="polite"><small>Twój pakiet ARC</small><svg class="carsvg" data-carsvg viewBox="0 0 300 116" role="img" aria-label="Twoje auto – części objęte wybranymi usługami"><g class="v v-small">  <path class="p-paint" d="M28 92 V74 Q30 64 44 62 L92 58 L118 38 Q124 34 134 34 H200 Q210 34 218 44 L238 62 Q258 64 262 74 V92 Z"/>  <path class="p-glass" d="M100 57 L121 40 H198 Q205 40 210 47 L223 57 Z"/>  <path class="p-int" d="M146 56 V45 Q146 42 149 42 H155 Q158 42 158 45 V56 Z M184 56 V45 Q184 42 187 42 H193 Q196 42 196 45 V56 Z"/>  <circle class="arch" cx="76" cy="92" r="19"/><circle class="p-wheel" cx="76" cy="92" r="15"/><circle class="rim" cx="76" cy="92" r="7"/><circle class="arch" cx="214" cy="92" r="19"/><circle class="p-wheel" cx="214" cy="92" r="15"/><circle class="rim" cx="214" cy="92" r="7"/></g><g class="v v-sedan">  <path class="p-paint" d="M16 92 V74 Q18 64 34 62 L88 58 L114 36 Q120 32 130 32 H252 Q264 32 270 42 L280 62 Q286 66 286 76 V92 Z"/>  <path class="p-glass" d="M96 57 L118 38 H248 Q258 38 262 46 L270 57 Z"/>  <path class="p-int" d="M148 56 V44 Q148 41 151 41 H157 Q160 41 160 44 V56 Z M196 56 V44 Q196 41 199 41 H205 Q208 41 208 44 V56 Z"/>  <circle class="arch" cx="72" cy="92" r="19"/><circle class="p-wheel" cx="72" cy="92" r="15"/><circle class="rim" cx="72" cy="92" r="7"/><circle class="arch" cx="236" cy="92" r="19"/><circle class="p-wheel" cx="236" cy="92" r="15"/><circle class="rim" cx="236" cy="92" r="7"/></g><g class="v v-suv">  <path class="p-paint" d="M18 92 V66 Q20 56 36 54 L82 50 L102 26 Q108 20 120 20 H248 Q260 20 266 30 L278 52 Q286 56 286 68 V92 Z"/>  <path class="p-glass" d="M90 49 L108 28 H244 Q254 28 258 36 L267 49 Z"/>  <path class="p-int" d="M146 48 V34 Q146 31 149 31 H156 Q159 31 159 34 V48 Z M198 48 V34 Q198 31 201 31 H208 Q211 31 211 34 V48 Z"/>  <circle class="arch" cx="74" cy="92" r="21"/><circle class="p-wheel" cx="74" cy="92" r="17"/><circle class="rim" cx="74" cy="92" r="8"/><circle class="arch" cx="234" cy="92" r="21"/><circle class="p-wheel" cx="234" cy="92" r="17"/><circle class="rim" cx="234" cy="92" r="8"/></g></svg><div class="parts" aria-hidden="true"><span data-part="paint">Lakier</span><span data-part="wheel">Felgi</span><span data-part="glass">Szyby</span><span data-part="int">Wnętrze</span></div><div class="muted" data-sum-size style="font-size:14px;margin-top:4px">Sedan / kombi</div><ul data-sum></ul><div class="total"><span>Cena orientacyjna</span><b data-total>–</b></div><p class="final">${FINAL_NOTE}. Najpierw ustalamy zakres, potem dbamy o detale.</p></aside>
   </div>
   <noscript><p class="lead">Konfigurator wymaga JavaScriptu. <a href="${BOOKING_URL}">Przejdź do rezerwacji</a> albo zadzwoń: ${BIZ.phone}.</p></noscript>
 </div></section>
@@ -209,7 +238,7 @@ ${rev.section}
     <div class="card rv" style="--d:.08s"><h3>Zabezpieczenie lakieru</h3><div class="years sm"><strong><small>do</small> <span class="num" data-count="5">5</span> <small>lat</small></strong><span>ochrony</span></div><p>Powłoka ceramiczna, wosk lub sealant dobrane do przygotowania powierzchni i sposobu użytkowania auta.</p><ul class="from"><li>Powłoka ceramiczna<b>od ${zl(FROM.ceramika)}</b></li></ul><a class="go" href="/zabezpieczenie-lakieru-plonsk/">Sprawdź usługę →</a></div>
     <div class="card rv" style="--d:.16s"><h3>Detailing wnętrza</h3><p>Odświeżenie kabiny, dokładne czyszczenie oraz pranie tapicerki w ustalonym zakresie.</p><ul class="from"><li>Wnętrze<b>od ${zl(FROM.wnetrze)}</b></li><li>Pranie tapicerki<b>od ${zl(FROM.tapicerka)}</b></li></ul><a class="go" href="/detailing-wnetrza-plonsk/">Sprawdź usługę →</a></div>
   </div>
-  <p class="finalnote rv">${FINAL_NOTE}. Ceny dla małego auta; większe auta wyceniamy proporcjonalnie.</p>
+  <p class="finalnote rv">${FINAL_NOTE}.</p>
 </div></section>
 
 <section id="aplikacja" class="sec-line"><div class="wrap">
@@ -287,7 +316,7 @@ function servicePage(p) {
   <p class="note">${p.prices.filter((x) => x.from).map((x) => `${esc(x.name.split(' · ')[0])} od ${zl(x.from)}`).join(' · ')}. ${FINAL_NOTE}.</p></div>
   ${real ? `<figure class="real" style="margin:0">${slider(real)}<figcaption><p class="hint">‹ Przeciągnij, żeby zobaczyć efekt ›</p><p>${esc(p.realNote)}</p></figcaption></figure>` : ''}
 </div></section>
-
+${p.slug === 'korekta-lakieru-plonsk' ? LAMP_HTML() : ''}${p.tiers ? DROPS_HTML() : ''}
 <section class="sec-line"><div class="wrap two">
   <div class="rv"><p class="kicker">Kiedy warto</p><h2>${esc(p.whenH)}</h2><ul class="ticks">${p.when.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
   <div class="rv" style="--d:.1s"><p class="kicker">Efekt i zakres</p><h2>${esc(p.getH)}</h2><ul class="ticks">${p.get.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
@@ -299,7 +328,7 @@ function servicePage(p) {
 
 <section class="sec-line"><div class="wrap"><div class="rv"><p class="kicker">Ceny orientacyjne</p><h2>Zakres dopasowany do stanu auta.</h2><p class="lead">${FINAL_NOTE}. Konfigurator pozwala szybko poznać orientacyjny koszt dla Twojego auta.</p></div>
   ${p.tiers ? `<div class="years rv"><strong><small>do</small> <span class="num" data-count="5">5</span> <small>lat</small></strong><span>ochrony lakieru – deklarowana trwałość powłoki ARC Signature</span></div>` + coatingCards() : ''}<div class="prices"${p.tiers ? ' hidden' : ''}>${p.prices.map((x, i) => `<div class="price rv" style="--d:${i * 0.08}s"><h3>${esc(x.name)}</h3><p class="muted" style="margin:0">${esc(x.text)}</p><div class="amt">${x.from ? `od ${zl(x.from)}` : 'wycena indywidualna'}</div><a class="btn ghost sm" href="${bookingLink({ uslugi: x.book })}">Umów termin</a></div>`).join('')}</div>
-  <p class="finalnote">${FINAL_NOTE}. Ceny dla małego auta; większe auta wyceniamy proporcjonalnie.</p>
+  <p class="finalnote">${FINAL_NOTE}.</p>
 </div></section>
 
 <section class="sec-line"><div class="wrap"><div class="rv"><p class="kicker">ARC Detailing · lokalnie</p><h2>Detailing dla klientów z Płońska, Arcelina i okolic.</h2><p class="lead">Pracujemy po wcześniejszym umówieniu. Przed realizacją potwierdzamy zakres, cenę i termin. Zdjęcia auta możesz wysłać na WhatsApp – pierwsza ocena jest wtedy szybsza i bardziej konkretna.</p>

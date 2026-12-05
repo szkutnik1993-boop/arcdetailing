@@ -35,11 +35,11 @@ export const SIZES = [
   { id: 'suv', name: 'SUV / duże auto', ex: 'np. Kodiaq, XC90, van', mult: 1.3 },
 ];
 export const SERVICES = [
-  { id: 'pakiet-basic', cat: 'Pakiety', name: 'Pakiet Basic', price: 550, desc: 'Mycie zewnętrzne, czyszczenie felg, zabezpieczenie sealantem lub woskiem.', group: 'pakiet' },
-  { id: 'pakiet-standard', cat: 'Pakiety', name: 'Pakiet Standard', price: 1500, desc: 'Mycie zewnętrzne i wnętrza, korekta One Step, zabezpieczenie sealantem lub woskiem.', group: 'pakiet' },
-  { id: 'pakiet-premium', cat: 'Pakiety', name: 'Pakiet Premium', price: 2800, desc: 'Mycie zewnętrzne i wnętrza, One Step, powłoka CarPro CQuartz UK 3.0, niewidzialna wycieraczka, felgi z grafenem.', group: 'pakiet' },
-  { id: 'upgrade-gyeon', cat: 'Pakiety', name: 'Ulepszenie powłoki w Premium: Gyeon Q² Syncro EVO', price: 700, desc: 'Zamiast CarPro CQuartz UK 3.0 – dwuwarstwowa, deklarowana trwałość do 50 miesięcy / 50 000 km.', group: 'upgrade', requires: 'pakiet-premium' },
-  { id: 'upgrade-gtechniq', cat: 'Pakiety', name: 'Ulepszenie powłoki w Premium: Gtechniq CSL + EXO v5', price: 1700, desc: 'Zamiast CarPro CQuartz UK 3.0 – deklarowana trwałość do 5 lat.', group: 'upgrade', requires: 'pakiet-premium' },
+  { id: 'pakiet-basic', cat: 'Pakiety', name: 'Pakiet Basic', price: 450, sizePrices: { small: 450, sedan: 550, suv: 650 }, desc: 'Mycie zewnętrzne, czyszczenie felg, zabezpieczenie sealantem lub woskiem.', group: 'pakiet' },
+  { id: 'pakiet-standard', cat: 'Pakiety', name: 'Pakiet Standard', price: 1300, sizePrices: { small: 1300, sedan: 1500, suv: 1800 }, desc: 'Mycie zewnętrzne i wnętrza, korekta One Step, zabezpieczenie sealantem lub woskiem.', group: 'pakiet' },
+  { id: 'pakiet-premium', cat: 'Pakiety', name: 'Pakiet Premium – CarPro CQuartz UK 3.0', price: 2100, sizePrices: { small: 2100, sedan: 2400, suv: 2900 }, desc: 'Mycie zewnętrzne i wnętrza, One Step, powłoka ceramiczna (do 2 lat), niewidzialna wycieraczka, felgi z grafenem. Powłokę możesz zmienić poniżej.', group: 'pakiet' },
+  { id: 'upgrade-gyeon', cat: 'Pakiety', name: 'Premium z powłoką Gyeon Q² Syncro EVO', joined: 'Pakiet Premium – Gyeon Q² Syncro EVO', price: 300, sizePrices: { small: 300, sedan: 300, suv: 300 }, desc: 'Zamiast CarPro CQuartz UK 3.0 – maksymalny połysk, auto dłużej czyste. Deklarowana trwałość do 50 miesięcy / 50 000 km.', group: 'upgrade', requires: 'pakiet-premium' },
+  { id: 'upgrade-gtechniq', cat: 'Pakiety', name: 'Premium z powłoką Gtechniq Crystal Serum Light + EXO v5', joined: 'Pakiet Premium – Gtechniq Crystal Serum Light + EXO v5', price: 600, sizePrices: { small: 600, sedan: 600, suv: 600 }, desc: 'Zamiast CarPro CQuartz UK 3.0 – najdłuższa ochrona, najwyższa odporność na rysy. Deklarowana trwałość do 5 lat.', group: 'upgrade', requires: 'pakiet-premium' },
   { id: 'mycie', cat: 'Mycie', name: 'Mycie zewnętrzne', price: 150, desc: 'Ręcznie, metodą dwóch wiader, z felgami i osuszaniem.', group: 'mycie' },
   { id: 'mycie-wosk', cat: 'Mycie', name: 'Mycie + wosk', price: 250, desc: 'Mycie i zabezpieczenie lakieru woskiem.', group: 'mycie' },
   { id: 'mycie-sealant', cat: 'Mycie', name: 'Mycie + sealant', price: 350, desc: 'Mycie i trwalsze zabezpieczenie sealantem.', group: 'mycie' },
@@ -72,13 +72,18 @@ export const COATINGS = [
 export const COATING_NOTE = 'Trwałość deklarowana przez producenta, przy regularnej pielęgnacji i corocznym przeglądzie powłoki w ARC.';
 
 // Gotowe pakiety (cena „od” = suma cen usług dla małego auta)
+// Ceny „od” na kartach = sedan / kombi; dokładne ceny dla każdego rozmiaru są w SERVICES (sizePrices)
 export const PACKAGES = [
   { id: 'pakiet-basic', name: 'Basic', price: 550, tagline: 'Czyste, zabezpieczone auto z zewnątrz.', items: ['Mycie zewnętrzne', 'Czyszczenie felg', 'Zabezpieczenie sealantem lub woskiem'] },
   { id: 'pakiet-standard', name: 'Standard', price: 1500, tagline: 'Odświeżony lakier i czyste wnętrze.', items: ['Mycie zewnętrzne i wnętrza', 'Korekta lakieru One Step', 'Zabezpieczenie sealantem lub woskiem'] },
   {
-    id: 'pakiet-premium', name: 'Premium', price: 2800, featured: true, tagline: 'Korekta i ochrona ceramiczna na lata.',
-    items: ['Mycie zewnętrzne i wnętrza', 'Korekta lakieru One Step', 'Powłoka ceramiczna CarPro CQuartz UK 3.0 (do 2 lat)', 'Niewidzialna wycieraczka na szyby', 'Zabezpieczenie felg grafenem (do 6 miesięcy)'],
-    upgrades: [{ id: 'upgrade-gyeon', name: 'Gyeon Q² Syncro EVO', price: 700 }, { id: 'upgrade-gtechniq', name: 'Gtechniq CSL + EXO v5', price: 1700 }],
+    id: 'pakiet-premium', name: 'Premium', price: 2400, featured: true, tagline: 'Korekta i ochrona ceramiczna na lata.',
+    items: ['Mycie zewnętrzne i wnętrza', 'Korekta lakieru One Step', 'Powłoka ceramiczna – do wyboru', 'Niewidzialna wycieraczka na szyby', 'Zabezpieczenie felg grafenem (do 6 miesięcy)'],
+    coatings: [
+      { book: 'pakiet-premium', name: 'CarPro CQuartz UK 3.0', note: 'do 2 lat', price: 2400 },
+      { book: 'pakiet-premium,upgrade-gyeon', name: 'Gyeon Q² Syncro EVO', note: 'do 50 mies. / 50 000 km · maksymalny połysk, auto dłużej czyste', price: 2700 },
+      { book: 'pakiet-premium,upgrade-gtechniq', name: 'Gtechniq Crystal Serum Light + EXO v5', note: 'do 5 lat · najdłuższa ochrona, najwyższa odporność na rysy', price: 3000 },
+    ],
   },
 ];
 
