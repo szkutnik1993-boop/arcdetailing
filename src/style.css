@@ -202,7 +202,9 @@ section{padding:72px 0}
 /* licznik „do 5 lat ochrony” */
 .years{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:22px}
 .years strong{font-size:clamp(40px,6vw,58px);font-weight:900;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
-.years span{color:#c9c6be;font-size:15px}
+.years > span{color:#c9c6be;font-size:15px}
+.years strong .num{font-size:1em}
+.years strong small{font-size:.42em;font-weight:800;letter-spacing:.5px}
 .years.sm{margin:2px 0 0;gap:8px}
 .years.sm strong{font-size:30px}
 

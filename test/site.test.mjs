@@ -144,7 +144,7 @@ test('animacje: telefon z 4 ekranami i powiadomieniem, licznik 5 lat, przycisk r
   assert.match(h, /Rezerwacja potwierdzona[\s\S]*Przypomnienie[\s\S]*Postęp prac[\s\S]*Auto gotowe!/);
   assert.match(h, /data-push[\s\S]*ARC Detailing[\s\S]*Twoje auto jest gotowe/);
   assert.match(h, /data-count="5"/);
-  assert.match(html('zabezpieczenie-lakieru-plonsk/index.html'), /do <span data-count="5">5<\/span> lat/);
+  assert.match(html('zabezpieczenie-lakieru-plonsk/index.html'), /<small>do<\/small> <span class="num" data-count="5">5<\/span> <small>lat<\/small>/);
   assert.ok(!h.includes('sticky-cta.hide'), 'przycisk rezerwacji nie chowa się');
   assert.match(h, /prefers-reduced-motion/);
 });
