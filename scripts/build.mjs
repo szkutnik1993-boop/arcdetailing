@@ -27,7 +27,7 @@ const heroMedia = () => HERO_VIDEO
   ? `<div class="hero-media has-media"><video autoplay muted loop playsinline preload="metadata"${HERO_IMG ? ' poster="/media/hero.webp"' : ''} aria-label="ARC Detailing przy pracy"><source src="/media/hero.mp4" type="video/mp4"></video></div>`
   : HERO_IMG
     ? '<div class="hero-media has-media"><img src="/media/hero.webp" width="1280" height="800" alt="Auto po detailingu w ARC Detailing" fetchpriority="high"></div>'
-    : '<div class="hero-media" data-placeholder="hero.mp4 / hero.webp"><img src="/img/arc-emblem-520.webp" width="520" height="520" alt="Logo ARC Detailing Płońsk – Clean &amp; Slick" fetchpriority="high"><p>PRECYZJA W KAŻDYM DETALU</p></div>';
+    : '<div class="hero-media" data-placeholder="hero.mp4 / hero.webp"><span class="em-big"><img src="/img/arc-emblem-520.webp" width="520" height="520" alt="Logo ARC Detailing Płońsk – Clean &amp; Slick" fetchpriority="high"></span><p>PRECYZJA W KAŻDYM DETALU</p></div>';
 const coatingCards = () => `<div class="tiers">${COATINGS.map((c, i) => `<div class="tier rv${c.featured ? ' featured' : ''}" style="--d:${i * 0.08}s">${c.featured ? '<span class="badge">Najczęściej wybierana</span>' : ''}<div class="tier-name">${esc(c.tier)}</div><h3>${esc(c.product)}</h3><p class="muted">${esc(c.desc)}</p><div class="dur">Deklarowana trwałość: <b>${esc(c.durability)}</b></div><div class="amt">od ${zl(c.from)}</div><a class="btn ${c.featured ? 'gold' : 'ghost'} sm" href="${bookingLink({ uslugi: c.id })}">Zarezerwuj</a></div>`).join('')}</div><p class="fine rv">${esc(COATING_NOTE)}</p>`;
 
 const LAMP_HTML = () => `<section class="sec-line" id="lampa"><div class="wrap">
