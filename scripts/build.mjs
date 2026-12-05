@@ -46,7 +46,7 @@ const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'Breadcr
 // ---------- układ ----------
 const header = () => `<header class="top"><div class="wrap">
   <a class="logo" href="/"><img src="/img/arc-emblem-96.webp" width="48" height="48" alt=""><span><b>ARC <span>DETAILING</span></b><small>PŁOŃSK</small></span></a>
-  <nav class="nav" aria-label="Menu"><a href="/realizacje/">Efekty</a><a href="/#wycena">Wycena online</a><a href="/#dojazd">Dojazd</a><a href="/#kontakt">Kontakt</a></nav>
+  <nav class="nav" aria-label="Menu"><a href="/realizacje/">Efekty</a><a href="/#wycena">Wycena online</a><a href="/#aplikacja">Aplikacja</a><a href="/#dojazd">Dojazd</a><a href="/#kontakt">Kontakt</a></nav>
   <a class="tel" href="tel:${BIZ.phoneIntl}"><small>KONTAKT</small><b>${BIZ.phone}</b></a>
   <a class="btn gold sm" href="${BOOKING_URL}">Umów</a>
 </div></header>`;
@@ -54,7 +54,7 @@ const header = () => `<header class="top"><div class="wrap">
 const footer = () => `<footer><div class="wrap">
   <nav aria-label="Usługi">${SERVICE_PAGES.map((p) => `<a href="/${p.slug}/">${esc(p.nav)}</a>`).join('')}<a href="/realizacje/">Realizacje</a><a href="/#wycena">Wycena online</a><a href="${BOOKING_URL}">Rezerwacja</a></nav>
   <div><b style="color:var(--text)">ARC Detailing Płońsk</b> · Arcelin koło Płońska · <a href="tel:${BIZ.phoneIntl}">${BIZ.phone}</a> · <a href="mailto:${BIZ.email}">${BIZ.email}</a> · <a href="${BIZ.instagram}" rel="noopener">Instagram</a> · <a href="/prywatnosc/">Prywatność</a></div>
-  <div class="dd">Rezerwacje obsługuje <a href="https://detaildesk.pl/" rel="noopener">DetailDesk</a></div>
+  <div class="dd">Rezerwacje obsługuje <a href="https://detaildesk.pl/" rel="noopener">DetailDesk</a> – autorska aplikacja ARC dla studiów detailingowych</div>
 </div></footer>`;
 
 function page({ path, title, description, body, jsonld = [], scripts = '', noindex = false, preload = '' }) {
@@ -188,6 +188,21 @@ ${rev.section}
     <div class="card rv" style="--d:.16s"><h3>Detailing wnętrza</h3><p>Odświeżenie kabiny, dokładne czyszczenie oraz pranie tapicerki w ustalonym zakresie.</p><ul class="from"><li>Wnętrze<b>od ${zl(FROM.wnetrze)}</b></li><li>Pranie tapicerki<b>od ${zl(FROM.tapicerka)}</b></li></ul><a class="go" href="/detailing-wnetrza-plonsk/">Sprawdź usługę →</a></div>
   </div>
   <p class="finalnote rv">${FINAL_NOTE}. Ceny dla małego auta; większe auta wyceniamy proporcjonalnie.</p>
+</div></section>
+
+<section id="aplikacja" class="sec-line"><div class="wrap">
+  <div class="rv"><p class="kicker">Aplikacja ARC dla klientów</p><h2>Twoje auto pod kontrolą – <em>od rezerwacji do odbioru.</em></h2><p class="lead">Rezerwacje i zlecenia prowadzimy w DetailDesk – naszej autorskiej aplikacji dla studiów detailingowych. Dzięki niej wiesz, co dzieje się z Twoim autem, bez dzwonienia.</p></div>
+  <div class="feats">
+    <div class="feat rv"><b>01</b><h3>Rezerwacja online</h3><p>Wybierasz usługi i proponujesz termin. Potwierdzenie przychodzi e-mailem razem z plikiem do kalendarza.</p></div>
+    <div class="feat rv" style="--d:.06s"><b>02</b><h3>Przypomnienie dzień przed</h3><p>Dzień przed wizytą dostajesz e-mail z terminem – nic nie wypadnie Ci z głowy.</p></div>
+    <div class="feat rv" style="--d:.12s"><b>03</b><h3>Postęp prac na żywo</h3><p>Własny link do zlecenia: status i zdjęcia z kolejnych etapów – mycie, korekta, zabezpieczenie.</p></div>
+    <div class="feat rv" style="--d:.18s"><b>04</b><h3>„Auto gotowe”</h3><p>E-mail z kwotą i zaproszeniem po odbiór. Protokół przyjęcia auta dostajesz w PDF.</p></div>
+  </div>
+  <div class="dd-strip rv">
+    <a href="https://detaildesk.pl/" rel="noopener" aria-label="DetailDesk – aplikacja dla studiów detailingowych"><img src="/img/detaildesk-logo.svg" width="187" height="32" alt="DetailDesk" loading="lazy"></a>
+    <p><b>Masz studio detailingowe lub myjnię?</b> DetailDesk powstał na bazie codziennej pracy w ARC: rezerwacje online, protokół przyjęcia, kalendarz i finanse w telefonie. 30 dni za darmo.</p>
+    <a class="btn ghost sm" href="https://detaildesk.pl/" rel="noopener">Poznaj DetailDesk →</a>
+  </div>
 </div></section>
 
 <section id="dojazd" class="sec-line"><div class="wrap visit">

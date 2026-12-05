@@ -85,6 +85,15 @@ test('opinie ukryte, dopóki lista pusta; przycisk „Zobacz opinie w Google” 
   assert.ok(!h.includes('kontakt@arcdetailing.pl'));
 });
 
+test('sekcja aplikacji DetailDesk dla klientów + link do detaildesk.pl', () => {
+  const h = html('index.html');
+  assert.match(h, /id="aplikacja"/);
+  assert.match(h, /Twoje auto pod kontrolą/);
+  assert.ok((h.match(/href="https:\/\/detaildesk\.pl\/"/g) || []).length >= 3, 'logo, przycisk i stopka');
+  assert.ok(existsSync('dist/img/detaildesk-logo.svg'));
+  assert.match(html('realizacje/index.html'), /autorska aplikacja ARC dla studiów detailingowych/);
+});
+
 test('mapa witryny z usługami i realizacjami, robots, CNAME', () => {
   const s = html('sitemap.xml');
   for (const u of ['/', '/korekta-lakieru-plonsk/', '/zabezpieczenie-lakieru-plonsk/', '/detailing-wnetrza-plonsk/', '/realizacje/']) assert.ok(s.includes(`<loc>https://arcdetailing.pl${u}</loc>`), u);
