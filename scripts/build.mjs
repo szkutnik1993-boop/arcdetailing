@@ -9,6 +9,7 @@ const CSS = read('style.css').replace(/\n\s*/g, '\n').trim();
 const APP_JS = read('app.js');
 const PRICING_JS = read('pricing.mjs').replace(/^export /gm, '');
 const CFG_JS = read('configurator.js');
+const AV_JS = read('availability.mjs').replace(/^export /gm, '');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const zl = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0zł';
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
@@ -214,6 +215,7 @@ function home() {
       <div class="cfg-step" data-title="Twój pakiet">
         <h3>Twój pakiet jest gotowy.</h3>
         <p>Wybierz termin w kalendarzu – pakiet i auto przeniesiemy do rezerwacji automatycznie. ${FINAL_NOTE}.</p>
+        <div class="avcal" data-avcal hidden></div>
         <div class="pack-actions"><a class="btn gold" data-book href="${BOOKING_URL}">Ustalmy termin →</a><a class="btn ghost" data-wa href="${BIZ.whatsapp}" rel="noopener">Zapytaj o pakiet na WhatsApp</a></div>
       </div>
       <div class="cfg-nav"><button type="button" class="btn ghost" data-back>← Wstecz</button><button type="button" class="btn gold" data-next>Dalej →</button></div>
@@ -291,7 +293,7 @@ ${rev.section}
 
 ${contactSection(rev.section ? '' : rev.btn)}
 `;
-  const data = `<script>window.ARC=${JSON.stringify({ SIZES, SERVICES, ADDONS, BOOKING_URL, WA_BASE: 'https://wa.me/48691192432' })};</script><script>${PRICING_JS}\n${CFG_JS}</script>`;
+  const data = `<script>window.ARC=${JSON.stringify({ SIZES, SERVICES, ADDONS, BOOKING_URL, WA_BASE: 'https://wa.me/48691192432', AV_URL: 'https://xljidczanjvuxeulvbjc.supabase.co/functions/v1/public?action=availability&s=arc-detailing' })};</script><script>${PRICING_JS}\n${AV_JS}\n${CFG_JS}</script>`;
   return page({
     path: '/',
     title: 'ARC Detailing Płońsk | Korekta i ochrona lakieru',

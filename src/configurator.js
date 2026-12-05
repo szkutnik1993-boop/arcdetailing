@@ -3,7 +3,46 @@
 (function () {
   var D = window.ARC, root = document.querySelector('[data-cfg]');
   if (!D || !root) return;
-  var S = { step: 1, sizeId: 'sedan', serviceIds: [], addonIds: [], make: '', model: '' };
+  var S = { step: 1, sizeId: 'sedan', serviceIds: [], addonIds: [], make: '', model: '', date: '' };
+  // kalendarz dostępności (z DetailDesk): wolne dni na złoto, zajęte na szaro
+  var AV = null, avLoading = false, avPage = 0;
+  var MONTHS = ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'];
+  var longDay = function (d) { return new Date(d + 'T12:00:00').toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' }); };
+  function needDays() {
+    var n = 1;
+    S.serviceIds.forEach(function (id) { n = Math.max(n, (AV && AV.serviceDays[id]) || 1); });
+    return n;
+  }
+  function loadAv() {
+    if (AV || avLoading || !D.AV_URL || !window.fetch) return;
+    avLoading = true;
+    fetch(D.AV_URL).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok && j.availability && j.availability.enabled) { AV = j.availability; render(); }
+    }).catch(function () {});
+  }
+  function calHTML() {
+    var n = needDays(), pick = S.date ? canStart(AV, S.date, n) : null;
+    var start = new Date(AV.from + 'T12:00:00'), end = new Date(AV.to + 'T12:00:00'), months = [];
+    for (var y = start.getFullYear(), m = start.getMonth(); y < end.getFullYear() || (y === end.getFullYear() && m <= end.getMonth()); m === 11 ? (m = 0, y++) : m++) months.push([y, m]);
+    avPage = Math.min(avPage, months.length - 1);
+    var Y = months[avPage][0], M = months[avPage][1];
+    var first = (new Date(Y, M, 1).getDay() + 6) % 7, count = new Date(Y, M + 1, 0).getDate();
+    var sel = pick && pick.ok ? pick.days : [];
+    var h = '<div class="avcal-head"><button type="button" data-avpage="-1" aria-label="Poprzedni miesiąc"' + (avPage === 0 ? ' disabled' : '') + '>‹</button><b>' + MONTHS[M] + ' ' + Y + '</b><button type="button" data-avpage="1" aria-label="Następny miesiąc"' + (avPage >= months.length - 1 ? ' disabled' : '') + '>›</button></div><div class="avcal-grid">';
+    ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb', 'Nd'].forEach(function (d) { h += '<span class="avcal-dow">' + d + '</span>'; });
+    for (var i = 0; i < first; i++) h += '<span></span>';
+    for (var d = 1; d <= count; d++) {
+      var iso = Y + '-' + String(M + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      var st = dayState(AV, iso), can = canStart(AV, iso, n).ok;
+      var cls = 'av av-' + st + (sel.indexOf(iso) >= 0 ? ' av-sel' : '') + (sel[0] === iso ? ' av-first' : '') + (pick && pick.ok && pick.pickup === iso ? ' av-pick' : '');
+      h += '<button type="button" class="' + cls + '" data-day="' + iso + '"' + (can ? '' : ' disabled') + ' aria-pressed="' + (sel.indexOf(iso) >= 0) + '">' + d + '</button>';
+    }
+    h += '</div><div class="avcal-legend"><span><i class="av-free"></i>wolny</span><span><i class="av-busy"></i>zajęty</span><span><i class="av-off"></i>nieczynne</span></div>';
+    h += pick && pick.ok
+      ? '<p class="avcal-pick">Oddajesz auto: <b>' + longDay(pick.days[0]) + '</b><br>Przewidywany odbiór: <b>' + longDay(pick.pickup) + '</b>' + (n > 1 ? ' (' + n + ' dni pracy)' : '') + '</p>'
+      : '<p class="avcal-hint">Wybierz dzień oddania auta' + (n > 1 ? ' – pakiet zajmuje ' + n + ' dni pracy' : '') + '. Termin potwierdzimy, do tego czasu jest wstępnie zarezerwowany dla Ciebie.</p>';
+    return h;
+  }
   var steps = Array.prototype.slice.call(root.querySelectorAll('.cfg-step'));
   // które części auta obejmuje usługa (podświetlenie na sylwetce)
   var PARTS = {
@@ -70,7 +109,13 @@
     next.textContent = S.step === 3 ? (S.addonIds.length ? 'Dalej →' : 'Pomiń dodatki →') : 'Dalej →';
     // ostatni krok: rezerwacja z pakietem + WhatsApp
     var book = document.querySelector('[data-book]');
-    book.href = bookingHref(D.BOOKING_URL, S, D);
+    // kalendarz w ostatnim kroku
+    var cal = document.querySelector('[data-avcal]');
+    if (S.step === steps.length) loadAv();
+    if (AV && S.date && !canStart(AV, S.date, needDays()).ok) S.date = '';
+    if (cal) { cal.hidden = !(AV && S.step === steps.length); if (!cal.hidden) cal.innerHTML = calHTML(); }
+    book.href = bookingHref(D.BOOKING_URL, S, D) + (AV && S.date ? '&data=' + S.date : '');
+    book.textContent = AV && S.date ? 'Zarezerwuj ' + new Date(S.date + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }) + ' →' : 'Ustalmy termin →';
     var wa = 'Cześć ARC Detailing, interesuje mnie pakiet: ' + q.lines.map(function (l) { return l.name; }).join(' + ') +
       ' (' + q.size.name + ((S.make || S.model) ? ', ' + (S.make + ' ' + S.model).trim() : '') + '). Wycena orientacyjna od ' + q.total + ' zł.';
     document.querySelector('[data-wa]').href = D.WA_BASE + '?text=' + encodeURIComponent(wa);
@@ -82,6 +127,8 @@
     if (b.hasAttribute('data-size')) S.sizeId = b.getAttribute('data-size');
     else if (b.hasAttribute('data-svc')) S.serviceIds = toggle(S.serviceIds, b.getAttribute('data-svc'), D.SERVICES);
     else if (b.hasAttribute('data-addon')) S.addonIds = toggle(S.addonIds, b.getAttribute('data-addon'), D.ADDONS);
+    else if (b.hasAttribute('data-day')) S.date = b.getAttribute('data-day');
+    else if (b.hasAttribute('data-avpage')) avPage = Math.max(0, avPage + Number(b.getAttribute('data-avpage')));
     else if (b.hasAttribute('data-next')) { S.step = Math.min(steps.length, S.step + 1); scrollTop(); }
     else if (b.hasAttribute('data-back')) { S.step = Math.max(1, S.step - 1); scrollTop(); }
     else return;

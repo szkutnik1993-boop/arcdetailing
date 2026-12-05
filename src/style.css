@@ -211,6 +211,28 @@ section{padding:72px 0}
 .pd-push span{display:block;font-size:13px;color:#333}
 .pd-push em{margin-left:auto;font-style:normal;font-size:11px;color:#777;align-self:flex-start}
 
+/* kalendarz dostępności w konfiguratorze */
+.avcal{margin:14px 0 6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#121212;max-width:420px}
+.avcal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.avcal-head button{width:38px;height:38px;border-radius:8px;border:1px solid #2c2c2c;background:none;color:var(--gold);font-size:22px;line-height:1;cursor:pointer}
+.avcal-head button:disabled{opacity:.3;cursor:default}
+.avcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.avcal-dow{text-align:center;font-size:11px;letter-spacing:1px;color:var(--muted);padding-bottom:3px}
+.av{aspect-ratio:1;min-height:36px;border-radius:8px;border:1.5px solid transparent;background:none;color:#4b4946;font:inherit;font-size:15px;font-weight:700;padding:0;position:relative;cursor:pointer;transition:background .2s,border-color .2s}
+.av:disabled{cursor:default}
+.av-free{border-color:rgba(216,182,100,.55);color:var(--gold);background:rgba(216,182,100,.08)}
+.av-free:not(:disabled):not(.av-sel):hover{background:rgba(216,182,100,.22)}
+.av-busy{background:#262626;color:#6f6c66;text-decoration:line-through}
+.av.av-sel{background:rgba(216,182,100,.35);border-color:var(--gold);color:#fff}
+.av.av-first,.av.av-pick{background:var(--gold);color:#111}
+.av-pick::after{content:'';position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#111}
+.avcal-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.avcal-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border-width:1.5px;border-style:solid}
+.avcal-legend i.av-off{border-color:#333}
+.avcal-pick,.avcal-hint{margin:10px 0 0;font-size:15px}
+.avcal-pick b{color:var(--gold)}
+.avcal-hint{color:var(--muted)}
+
 /* wybór powłoki w pakiecie Premium */
 .coat-opts{list-style:none;margin:8px 0 6px;padding:0;display:grid;gap:6px}
 .coat-opts a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border:1px solid #2c2c2c;border-radius:8px;color:var(--text);text-decoration:none;transition:border-color .2s,background .2s}
