@@ -16,7 +16,7 @@ const MAP = `https://www.openstreetmap.org/export/embed.html?bbox=${BIZ.geo.lon 
 const GMAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Arcelin, 09-100 Płońsk');
 
 const svcById = (id) => SERVICES.find((s) => s.id === id);
-const packPrice = (p) => p.services.reduce((t, id) => t + (svcById(id)?.price || 0), 0);
+const packPrice = (p) => p.price;
 const ICON_CAR = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h-1.5a1.5 1.5 0 0 1-1.5-1.5v-3.2a2 2 0 0 1 .6-1.4l1.9-1.9L6.2 6A2 2 0 0 1 8 5h8a2 2 0 0 1 1.8 1l1.7 3 1.9 1.9a2 2 0 0 1 .6 1.4v3.2a1.5 1.5 0 0 1-1.5 1.5H19"/><path d="M4.5 9h15"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg>';
 const ICON_RIDE = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 8.5v6"/><path d="M8.5 11.5 12 9.5l3.5 2"/><path d="M10 21l2-6.5 2 6.5"/><path d="M18.5 15.5h3m0 0-1.4-1.4m1.4 1.4-1.4 1.4"/></svg>';
 const ICON_GIFT = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8c-1.5-3-5-3.5-5-1.2C7 8 9.5 8 12 8Zm0 0c1.5-3 5-3.5 5-1.2C17 8 14.5 8 12 8Z"/></svg>';
@@ -160,8 +160,8 @@ function home() {
 
 <section id="wycena"><div class="wrap">
   <div class="rv"><p class="kicker">Konfigurator ARC</p><h2>Twoje auto. <em>Twój pakiet.</em></h2><p class="lead">Bez zobowiązań. Bez konta. Na końcu od razu wybierzesz termin.</p></div>
-  <div class="packs">${PACKAGES.map((p, i) => `<div class="pack rv${p.featured ? ' featured' : ''}" style="--d:${i * 0.08}s">${p.featured ? '<span class="badge">Najczęściej wybierany</span>' : ''}<div class="tier-name">Pakiet</div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.tagline)}</p><ul>${p.services.map((id) => `<li>${esc(svcById(id).name)}</li>`).join('')}</ul><div class="amt">od ${zl(packPrice(p))}</div><div class="pack-btns"><a class="btn ${p.featured ? 'gold' : 'ghost'} sm" href="${bookingLink({ uslugi: p.services.join(','), uwagi: `Pakiet ${p.name} (arcdetailing.pl)` })}">Zarezerwuj pakiet</a><button type="button" class="link" data-pack="${p.services.join(',')}">Dopasuj w konfiguratorze ↓</button></div></div>`).join('')}</div>
-  <p class="fine rv" style="margin-top:10px">Ceny dla małego auta; większe auta wyceniamy proporcjonalnie. ${FINAL_NOTE}.</p>
+  <div class="packs">${PACKAGES.map((p, i) => `<div class="pack rv${p.featured ? ' featured' : ''}" style="--d:${i * 0.08}s">${p.featured ? '<span class="badge">Najczęściej wybierany</span>' : ''}<div class="tier-name">Pakiet</div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.tagline)}</p><ul>${p.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${p.upgrades ? `<div class="upg"><b>Ulepszenie powłoki:</b> ${p.upgrades.map((u) => `${esc(u.name)} <span>+${zl(u.price)}</span>`).join(' · ')}</div>` : ''}<div class="amt">od ${zl(packPrice(p))}</div><div class="pack-btns"><a class="btn ${p.featured ? 'gold' : 'ghost'} sm" href="${bookingLink({ uslugi: p.id })}">Zarezerwuj pakiet</a><button type="button" class="link" data-pack="${p.id}">Dopasuj w konfiguratorze ↓</button></div></div>`).join('')}</div>
+  <p class="fine rv" style="margin-top:10px">Ceny dla małego auta, większe proporcjonalnie. ${FINAL_NOTE}.</p>
   <div class="cfg" data-cfg>
     <div class="cfg-main rv">
       <div class="cfg-head"><span data-stepno>Krok 1 z 4</span><span data-steptitle>Twoje auto</span></div>

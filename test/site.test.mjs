@@ -29,6 +29,10 @@ test('warianty w grupie wykluczają się (One Step / Two Step, mycie, reflektory
   assert.deepEqual(ids, ['ceramika', 'two-step']);
   assert.deepEqual(toggle(['lights'], 'lights-ppf', C.ADDONS), ['lights-ppf']);
   assert.deepEqual(toggle(['ceramika'], 'ceramika', C.SERVICES), []);
+  assert.deepEqual(toggle([], 'upgrade-gyeon', C.SERVICES), ['pakiet-premium', 'upgrade-gyeon']);
+  assert.deepEqual(toggle(['pakiet-premium', 'upgrade-gyeon'], 'upgrade-gtechniq', C.SERVICES), ['pakiet-premium', 'upgrade-gtechniq']);
+  assert.deepEqual(toggle(['pakiet-premium', 'upgrade-gyeon'], 'pakiet-premium', C.SERVICES), []);
+  assert.deepEqual(toggle(['pakiet-premium', 'upgrade-gyeon'], 'pakiet-basic', C.SERVICES), ['pakiet-basic']);
 });
 
 test('ostatni krok konfiguratora przekazuje pakiet do rezerwacji ARC w DetailDesk', () => {
@@ -61,7 +65,7 @@ test('SEO lokalne: AutoWash z telefonem, obszarem 50 km i cenami od', () => {
   assert.equal(b.telephone, '+48 691 192 432');
   assert.equal(b.areaServed.find((a) => a['@type'] === 'GeoCircle').geoRadius, 50000);
   assert.equal(b.address.addressLocality, 'Arcelin');
-  assert.deepEqual(b.makesOffer.map((o) => o.priceSpecification.minPrice), [300, 600, 1200, 1800, 800, 1500, 2500, 550, 3000, 4900]);
+  assert.deepEqual(b.makesOffer.map((o) => o.priceSpecification.minPrice), [300, 600, 1200, 1800, 800, 1500, 2500, 550, 1500, 2800]);
   assert.match(b.description, /po wcześniejszym umówieniu/);
   assert.equal(b.openingHoursSpecification, undefined, 'bez godzin – praca po umówieniu');
 });
@@ -112,9 +116,10 @@ test('odbiór i dostawa: sekcja z 2 opcjami, strefy z ceną 50 zł, pytanie w FA
 
 test('pakiety, powłoki (3 poziomy), chemia, bony, ikony, DetailDesk w stopce', () => {
   const h = html('index.html');
-  assert.match(h, /Pakiet<\/div><h3>Basic<\/h3>[\s\S]*od 550\u00a0zł/);
-  assert.match(h, /<h3>Premium<\/h3>[\s\S]*od 3\u00a0000\u00a0zł/);
-  assert.match(h, /<h3>ARC Signature<\/h3>[\s\S]*od 4\u00a0900\u00a0zł/);
+  assert.match(h, /Pakiet<\/div><h3>Basic<\/h3>[\s\S]*Mycie zewnętrzne[\s\S]*Czyszczenie felg[\s\S]*sealantem lub woskiem[\s\S]*od 550\u00a0zł/);
+  assert.match(h, /<h3>Standard<\/h3>[\s\S]*Korekta lakieru One Step[\s\S]*od 1\u00a0500\u00a0zł/);
+  assert.match(h, /pack rv featured[\s\S]*Najczęściej wybierany[\s\S]*<h3>Premium<\/h3>[\s\S]*CarPro CQuartz UK 3\.0 \(do 2 lat\)[\s\S]*Niewidzialna wycieraczka[\s\S]*grafenem \(do 6 miesięcy\)[\s\S]*Gyeon Q² Syncro EVO <span>\+700\u00a0zł[\s\S]*Gtechniq CSL \+ EXO v5 <span>\+1\u00a0700\u00a0zł[\s\S]*od 2\u00a0800\u00a0zł/);
+  assert.ok(!h.includes('ARC Signature</h3><p class="muted">Pełna korekta'), 'stare pakiety usunięte');
   for (const c of ['ADBL', 'Koch-Chemie', 'CarPro', 'Gyeon', 'Gtechniq', 'Labocosmetica']) assert.ok(h.includes(`<li>${c}</li>`), c);
   assert.ok(h.indexOf('class="chem') > h.indexOf('id="efekty"') && h.indexOf('class="chem') < h.indexOf('id="uslugi"'), 'chemia pod realizacjami');
   assert.match(h, /id="bony"[\s\S]*Bon na pakiet/);

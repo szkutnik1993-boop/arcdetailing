@@ -18,9 +18,13 @@ export function quote({ sizeId, serviceIds = [], addonIds = [] }, { SIZES, SERVI
 export function toggle(ids, id, list) {
   const item = list.find((x) => x.id === id);
   if (!item) return ids;
-  if (ids.includes(id)) return ids.filter((x) => x !== id);
-  const rest = item.group ? ids.filter((x) => list.find((y) => y.id === x)?.group !== item.group) : ids;
-  return [...rest, id];
+  const byId = (x) => list.find((y) => y.id === x);
+  if (ids.includes(id)) return ids.filter((x) => x !== id && byId(x)?.requires !== id); // z pakietem znikają jego ulepszenia
+  let next = item.group ? ids.filter((x) => byId(x)?.group !== item.group) : ids;
+  next = next.filter((x) => !byId(x)?.requires || byId(x).requires === id || next.includes(byId(x).requires));
+  if (item.requires && !next.includes(item.requires)) next = toggle(next, item.requires, list); // ulepszenie dobiera pakiet
+  next = next.filter((x) => !byId(x)?.requires || next.includes(byId(x).requires) || x === id);
+  return [...next, id];
 }
 
 // Link do rezerwacji w DetailDesk z wybranym pakietem (formularz wypełni się sam)
