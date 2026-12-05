@@ -70,10 +70,24 @@ export const REALIZACJE = [
 // { autor: 'Jan K.', ocena: 5, tekst: '...', data: '2026-11' }
 export const OPINIE = [];
 
+// Odbiór i dostawa auta (ta sama usługa włączona w ustawieniach ARC w DetailDesk)
+export const PICKUP = {
+  options: [
+    ['Odbierzemy auto', 'Przyjedziemy po auto pod dom lub pracę, a po usłudze odwieziemy je z powrotem.'],
+    ['Podwieziemy Cię', 'Zostawiasz auto w Arcelinie, a my podwozimy Cię do domu – i odbieramy, gdy auto jest gotowe.'],
+  ],
+  zones: [
+    ['Płońsk', 'gratis przy usługach od 800 zł'],
+    ['do 30 km', '50 zł'],
+    ['dalej', 'do ustalenia'],
+  ],
+};
+
 export const HOME_FAQ = [
   ['Czy można przesłać zdjęcia samochodu do wstępnej wyceny?', 'Tak. Wyślij je na WhatsApp albo dołącz informację w rezerwacji. Zdjęcia pomogą dobrać wstępny zakres, ale ostateczną cenę potwierdzimy po ocenie auta.'],
   ['Czy cena z konfiguratora jest ostateczna?', 'Nie. To orientacyjna wycena oparta na wielkości auta i wybranych usługach. Finalny zakres oraz cenę potwierdzamy przed rozpoczęciem pracy.'],
   ['Jak przygotować auto przed oddaniem?', 'Usuń dokumenty i wartościowe przedmioty. Jeśli usługa obejmuje wnętrze, zabierz również rzeczy z bagażnika i schowków, które nie mają być czyszczone.'],
+  ['Czy możecie odebrać auto?', 'Tak. Odbierzemy auto spod domu lub pracy i odwieziemy je po usłudze albo podwieziemy Cię do domu po zostawieniu auta. W Płońsku gratis przy usługach od 800 zł, do 30 km – 50 zł, dalej cena do ustalenia. Zaznacz „Potrzebuję odbioru auta” lub „Potrzebuję podwiezienia” w rezerwacji i podaj adres.'],
   ['Czy ARC obsługuje klientów spoza Płońska?', 'Tak. ARC działa w Arcelinie koło Płońska i obsługuje klientów z Płońska oraz okolic do około 50 km. Pracujemy po wcześniejszym umówieniu.'],
 ];
 

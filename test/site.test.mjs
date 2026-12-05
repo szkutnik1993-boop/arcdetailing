@@ -96,6 +96,16 @@ test('sekcja aplikacji DetailDesk dla klientów + link do detaildesk.pl', () => 
   assert.match(html('realizacje/index.html'), /autorska aplikacja ARC dla studiów detailingowych/);
 });
 
+test('odbiór i dostawa: sekcja z 2 opcjami, strefy z ceną 50 zł, pytanie w FAQ', () => {
+  const h = html('index.html');
+  assert.match(h, /Nie masz jak dojechać\? <em>Odbierzemy auto\.<\/em>/);
+  assert.match(h, /Odbierzemy auto<\/h3>[\s\S]*Podwieziemy Cię<\/h3>/);
+  assert.match(h, /<span>Płońsk<\/span><b>gratis przy usługach od 800 zł<\/b>/);
+  assert.match(h, /<span>do 30 km<\/span><b>50 zł<\/b>/);
+  assert.match(h, /<summary>Czy możecie odebrać auto\?<\/summary>/);
+  assert.ok(lds(h).find((x) => x['@type'] === 'FAQPage').mainEntity.some((q) => q.name === 'Czy możecie odebrać auto?'));
+});
+
 test('mapa witryny z usługami i realizacjami, robots, CNAME', () => {
   const s = html('sitemap.xml');
   for (const u of ['/', '/korekta-lakieru-plonsk/', '/zabezpieczenie-lakieru-plonsk/', '/detailing-wnetrza-plonsk/', '/realizacje/']) assert.ok(s.includes(`<loc>https://arcdetailing.pl${u}</loc>`), u);

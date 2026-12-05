@@ -1,6 +1,6 @@
 // Buduje statyczną stronę arcdetailing.pl do dist/ (GitHub Pages). Uruchom: npm run build
 import { mkdirSync, rmSync, writeFileSync, readFileSync, cpSync } from 'node:fs';
-import { SITE, BIZ, BOOKING_URL, bookingLink, SIZES, SERVICES, ADDONS, FINAL_NOTE, FROM, REALIZACJE, OPINIE, HOME_FAQ, SERVICE_PAGES } from '../src/content.mjs';
+import { SITE, BIZ, BOOKING_URL, bookingLink, SIZES, SERVICES, ADDONS, FINAL_NOTE, FROM, REALIZACJE, OPINIE, HOME_FAQ, SERVICE_PAGES, PICKUP } from '../src/content.mjs';
 
 const OUT = 'dist';
 const read = (f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8');
@@ -205,9 +205,19 @@ ${rev.section}
   <p class="dd-note rv"><a href="https://detaildesk.pl/" rel="noopener"><img src="/img/detaildesk-logo.svg" width="94" height="16" alt="DetailDesk" loading="lazy"></a><span>Rezerwacje działają w <a href="https://detaildesk.pl/" rel="noopener">DetailDesk</a> – naszej autorskiej aplikacji dla studiów detailingowych.</span></p>
 </div></section>
 
+<section id="odbior" class="sec-line"><div class="wrap">
+  <div class="rv"><p class="kicker">Odbiór i dostawa auta</p><h2>Nie masz jak dojechać? <em>Odbierzemy auto.</em></h2></div>
+  <div class="pick">
+    ${PICKUP.options.map(([t, d], i) => `<div class="pick-opt rv" style="--d:${i * 0.08}s"><span class="pick-ico" aria-hidden="true">${i ? '🧍' : '🚗'}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></div>`).join('')}
+    <div class="pick-zones rv" style="--d:.16s"><h3>Strefy</h3><ul>${PICKUP.zones.map(([z, p]) => `<li><span>${esc(z)}</span><b>${esc(p)}</b></li>`).join('')}</ul></div>
+  </div>
+  <div class="cta-row rv" style="margin-top:22px"><a class="btn gold" href="${BOOKING_URL}">Zarezerwuj z odbiorem →</a></div>
+  <p class="alt">W rezerwacji zaznacz „Potrzebuję odbioru auta” lub „Potrzebuję podwiezienia” i podaj adres. Albo <a href="tel:${BIZ.phoneIntl}">zadzwoń ${BIZ.phone}</a>.</p>
+</div></section>
+
 <section id="dojazd" class="sec-line"><div class="wrap visit">
   <div class="rv"><p class="kicker">Jak do nas trafić</p><h2>Arcelin koło Płońska.</h2>
-    <ul class="facts"><li><b>①</b><span><strong>Pracujemy po wcześniejszym umówieniu</strong> – termin i dokładny adres potwierdzamy przy rezerwacji.</span></li><li><b>②</b><span>Obsługujemy <strong>Płońsk, Arcelin i okolice do ${BIZ.radiusKm} km</strong>.</span></li><li><b>③</b><span>Najszybciej: wybierz termin online albo zadzwoń.</span></li></ul>
+    <ul class="facts"><li><b>①</b><span><strong>Pracujemy po wcześniejszym umówieniu</strong> – termin i dokładny adres potwierdzamy przy rezerwacji.</span></li><li><b>②</b><span>Obsługujemy <strong>Płońsk, Arcelin i okolice do ${BIZ.radiusKm} km</strong> – możemy też <a href="#odbior">odebrać auto</a>.</span></li><li><b>③</b><span>Najszybciej: wybierz termin online albo zadzwoń.</span></li></ul>
     <div class="cta-row"><a class="btn gold" href="${BOOKING_URL}">Ustalmy termin</a><a class="btn ghost" href="${GMAPS}" rel="noopener">Otwórz w Mapach Google ↗</a></div>
   </div>
   <div class="map rv" style="--d:.1s" data-map="${MAP}"><div class="pin"><b>Arcelin · Płońsk</b>Mapa wczyta się po przewinięciu</div></div>

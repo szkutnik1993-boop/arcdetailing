@@ -156,6 +156,18 @@ section{padding:72px 0}
 .dd-note a{color:var(--muted)}
 .sticky-cta{display:none}
 
+/* odbiór i dostawa */
+.pick{display:grid;grid-template-columns:1fr 1fr .9fr;gap:16px;margin-top:24px}
+.pick-opt{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.pick-ico{font-size:28px;line-height:1}
+.pick-opt p{margin:0;color:#c9c6be;font-size:15px}
+.pick-zones{background:var(--card);border:1px solid rgba(216,182,100,.45);border-radius:10px;padding:20px}
+.pick-zones ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.pick-zones li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px}
+.pick-zones li:first-child{border-top:0;padding-top:0}
+.pick-zones b{color:var(--gold);text-align:right}
+.facts a{color:var(--gold)}
+
 /* dojazd */
 .visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}
 .map{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,rgba(216,182,100,.12),transparent 60%),#121212;display:grid;place-items:center;text-align:center;color:var(--muted)}
@@ -207,6 +219,7 @@ footer a{color:#cfccc4}
   .sticky-cta.hide{transform:translateY(140%);opacity:0;pointer-events:none}
   body{padding-bottom:90px}
   .journey{grid-template-columns:1fr}
+  .pick{grid-template-columns:1fr}
   .journey li:not(:last-child)::after{content:'↓';right:auto;left:30px;top:auto;bottom:-15px}
   .hero .wrap,.svc-hero .wrap,.cfg,.visit,.contact,.two{grid-template-columns:1fr}
   .hero-emblem{display:none}
