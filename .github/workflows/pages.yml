@@ -1,7 +1,9 @@
 # Publikacja arcdetailing.pl na GitHub Pages.
-# Na razie tylko ręcznie (Actions → Run workflow) – automatyczna publikacja po push zostanie włączona przy przełączeniu domeny.
+# Publikacja po każdym push do main (oraz ręcznie: Actions → Run workflow).
 name: Publikacja arcdetailing.pl
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
