@@ -1,0 +1,38 @@
+// Wycena orientacyjna – te same zasady co w DetailDesk: cena bazowa × mnożnik wielkości auta, zaokrąglenie do 10 zł.
+// Dodatki spoza cennika DetailDesk mają stałą cenę. Używane w konfiguratorze (przeglądarka) i w testach.
+export function roundTo(value, step = 10) {
+  const v = Math.round(Number(value) * 100) / 100;
+  return Math.round(v / step) * step;
+}
+
+export function quote({ sizeId, serviceIds = [], addonIds = [] }, { SIZES, SERVICES, ADDONS }) {
+  const size = SIZES.find((s) => s.id === sizeId) || SIZES[0];
+  const lines = [
+    ...SERVICES.filter((s) => serviceIds.includes(s.id)).map((s) => ({ id: s.id, name: s.name, price: roundTo(s.price * size.mult) })),
+    ...ADDONS.filter((a) => addonIds.includes(a.id)).map((a) => ({ id: a.id, name: a.name, price: a.price, addon: true })),
+  ];
+  return { size, lines, total: lines.reduce((t, l) => t + l.price, 0) };
+}
+
+// Wybór w grupie wyklucza się (np. One Step / Two Step, warianty mycia)
+export function toggle(ids, id, list) {
+  const item = list.find((x) => x.id === id);
+  if (!item) return ids;
+  if (ids.includes(id)) return ids.filter((x) => x !== id);
+  const rest = item.group ? ids.filter((x) => list.find((y) => y.id === x)?.group !== item.group) : ids;
+  return [...rest, id];
+}
+
+// Link do rezerwacji w DetailDesk z wybranym pakietem (formularz wypełni się sam)
+export function bookingHref(base, { sizeId, serviceIds = [], addonIds = [], make = '', model = '' }, { ADDONS }) {
+  const addons = ADDONS.filter((a) => addonIds.includes(a.id)).map((a) => a.name);
+  const q = new URLSearchParams();
+  if (serviceIds.length) q.set('uslugi', serviceIds.join(','));
+  if (sizeId) q.set('auto', sizeId);
+  if (make.trim()) q.set('marka', make.trim().slice(0, 40));
+  if (model.trim()) q.set('model', model.trim().slice(0, 40));
+  q.set('uwagi', ('Pakiet z konfiguratora arcdetailing.pl.' + (addons.length ? ' Dodatki: ' + addons.join(', ') + '.' : '')).slice(0, 500));
+  return `${base}?${q}`;
+}
+
+export const zl = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' zł';

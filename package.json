@@ -1,0 +1,14 @@
+{
+  "name": "arcdetailing",
+  "private": true,
+  "type": "module",
+  "description": "Strona ARC Detailing Płońsk – arcdetailing.pl (statyczna, GitHub Pages). Rezerwacje: DetailDesk.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "images": "node scripts/images.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5"
+  }
+}
