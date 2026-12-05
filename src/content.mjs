@@ -8,7 +8,7 @@ export const BIZ = {
   area: 'Płońsk / Arcelin',
   phone: '691 192 432',
   phoneIntl: '+48691192432',
-  email: 'kontakt@arcdetailing.pl',
+  email: 'arccardetailing@gmail.com',
   instagram: 'https://www.instagram.com/arcdetailing.plonsk',
   instagramHandle: '@arcdetailing.plonsk',
   whatsapp: 'https://wa.me/48691192432?text=' + encodeURIComponent('Cześć ARC Detailing, chcę porozmawiać o moim aucie.'),
@@ -17,8 +17,8 @@ export const BIZ = {
   locality: 'Arcelin',
   postalCode: '09-100',
   region: 'mazowieckie',
-  // TODO: link do wizytówki Google (Opinie) – do uzupełnienia; do tego czasu wyszukiwanie w Mapach Google
-  googleReviewsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('ARC Detailing Płońsk'),
+  // link do opinii w Google (wizytówka Google / Profil Firmy) – pusty = przycisk „Zobacz opinie w Google” ukryty
+  googleReviewsUrl: '',
 };
 
 // Rezerwacje: strona studia ARC w DetailDesk (slug w bazie: arc-detailing)

@@ -106,7 +106,7 @@ const faqHtml = (list) => `<div class="faq">${list.map(([q, a]) => `<details><su
 const faqLd = (list) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const reviewsHtml = () => {
   const items = OPINIE.filter((o) => o && o.tekst && o.autor);
-  const btn = `<a class="btn ghost" href="${BIZ.googleReviewsUrl}" rel="noopener">Zobacz opinie w Google ↗</a>`;
+  const btn = BIZ.googleReviewsUrl ? `<a class="btn ghost" href="${BIZ.googleReviewsUrl}" rel="noopener">Zobacz opinie w Google ↗</a>` : '';
   if (!items.length) return { section: '', btn };
   return {
     btn,

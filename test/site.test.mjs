@@ -77,10 +77,12 @@ test('przyciski rezerwacji prowadzą do DetailDesk; stary panel przekierowuje do
   assert.match(html('admin/index.html'), /app\.detaildesk\.pl/);
 });
 
-test('opinie ukryte, dopóki lista pusta; przycisk „Zobacz opinie w Google” jest', () => {
+test('opinie ukryte, dopóki lista pusta; przycisk „Zobacz opinie w Google” tylko z linkiem do wizytówki', () => {
   const h = html('index.html');
   assert.equal(C.OPINIE.length === 0, !h.includes('id="opinie"'));
-  assert.match(h, /Zobacz opinie w Google/);
+  assert.equal(Boolean(C.BIZ.googleReviewsUrl), h.includes('Zobacz opinie w Google'));
+  assert.ok(h.includes('mailto:arccardetailing@gmail.com'));
+  assert.ok(!h.includes('kontakt@arcdetailing.pl'));
 });
 
 test('mapa witryny z usługami i realizacjami, robots, CNAME', () => {
