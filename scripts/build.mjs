@@ -206,7 +206,7 @@ ${rev.section}
   <div class="rv"><p class="kicker">ARC Detailing · Płońsk / Arcelin</p><h2>Detailing samochodowy dopasowany do stanu auta.</h2><p class="lead">Najpierw ustalamy oczekiwany efekt i realny zakres. Następnie potwierdzamy orientacyjną cenę oraz termin realizacji.</p></div>
   <div class="cards">
     <div class="card rv"><h3>Korekta lakieru</h3><p>One Step, Two Step, polerowanie i bezpieczna redukcja rys po wcześniejszej ocenie lakieru.</p><ul class="from"><li>One Step<b>od ${zl(FROM.oneStep)}</b></li><li>Two Step<b>od ${zl(FROM.twoStep)}</b></li></ul><a class="go" href="/korekta-lakieru-plonsk/">Sprawdź usługę →</a></div>
-    <div class="card rv" style="--d:.08s"><h3>Zabezpieczenie lakieru</h3><p>Powłoka ceramiczna, wosk lub sealant dobrane do przygotowania powierzchni i sposobu użytkowania auta.</p><ul class="from"><li>Powłoka ceramiczna<b>od ${zl(FROM.ceramika)}</b></li></ul><a class="go" href="/zabezpieczenie-lakieru-plonsk/">Sprawdź usługę →</a></div>
+    <div class="card rv" style="--d:.08s"><h3>Zabezpieczenie lakieru</h3><div class="years sm"><strong>do <span data-count="5">5</span> lat</strong><span>ochrony</span></div><p>Powłoka ceramiczna, wosk lub sealant dobrane do przygotowania powierzchni i sposobu użytkowania auta.</p><ul class="from"><li>Powłoka ceramiczna<b>od ${zl(FROM.ceramika)}</b></li></ul><a class="go" href="/zabezpieczenie-lakieru-plonsk/">Sprawdź usługę →</a></div>
     <div class="card rv" style="--d:.16s"><h3>Detailing wnętrza</h3><p>Odświeżenie kabiny, dokładne czyszczenie oraz pranie tapicerki w ustalonym zakresie.</p><ul class="from"><li>Wnętrze<b>od ${zl(FROM.wnetrze)}</b></li><li>Pranie tapicerki<b>od ${zl(FROM.tapicerka)}</b></li></ul><a class="go" href="/detailing-wnetrza-plonsk/">Sprawdź usługę →</a></div>
   </div>
   <p class="finalnote rv">${FINAL_NOTE}. Ceny dla małego auta; większe auta wyceniamy proporcjonalnie.</p>
@@ -214,12 +214,21 @@ ${rev.section}
 
 <section id="aplikacja" class="sec-line"><div class="wrap">
   <div class="rv"><p class="kicker">Jak wygląda wizyta w ARC</p><h2>Od rezerwacji do odbioru – <em>wszystko w telefonie.</em></h2><p class="lead">Umawiasz się online, a my informujemy Cię na każdym etapie. Bez dzwonienia i bez czekania na odpowiedź.</p></div>
-  <ol class="journey">
-    <li class="rv"><b>1</b><h3>Rezerwacja w 1 minutę</h3><p>Wybierasz usługi i proponujesz termin. Potwierdzenie dostajesz e-mailem razem z plikiem do kalendarza.</p></li>
+  <div class="journey-wrap">
+    <div class="pd-col rv"><div class="pd" aria-hidden="true"><div class="pd-screen">
+      <div class="pd-push" data-push><i></i><div><b>ARC Detailing</b><span>Twoje auto jest gotowe 🎉</span></div><em>teraz</em></div>
+      <div class="pd-scr on"><div class="pd-top">ARC DETAILING</div><div class="pd-ok">✓</div><div class="pd-h">Rezerwacja potwierdzona</div><div class="pd-card"><div><span>Auto</span><b>Audi A4</b></div><div><span>Usługa</span><b>Mycie + wosk</b></div><div><span>Termin</span><b class="g">sob. 10:00</b></div></div><div class="pd-btn">Dodaj do kalendarza</div></div>
+      <div class="pd-scr"><div class="pd-top">ARC DETAILING</div><div class="pd-bell">🔔</div><div class="pd-h">Przypomnienie</div><p class="pd-p">Jutro o <b>10:00</b> czekamy na Twoje Audi A4.</p><div class="pd-card"><div><span>Gdzie</span><b>Arcelin, Płońsk</b></div><div><span>Usługa</span><b>Mycie + wosk</b></div></div><div class="pd-btn ghost">Zobacz zlecenie</div></div>
+      <div class="pd-scr"><div class="pd-top">ARC DETAILING</div><div class="pd-h">Postęp prac</div><div class="pd-status"><i></i>W trakcie</div><div class="pd-photos"><span style="background-image:url(/img/realizacje/granatowy-lakier-przed-600.webp)"></span><span style="background-image:url(/img/realizacje/granatowy-lakier-po-600.webp)"></span><span style="background-image:url(/img/realizacje/korekta-czarnego-lakieru-po-600.webp)"></span></div><p class="pd-p">Mycie ✓ · Korekta ✓ · Powłoka…</p></div>
+      <div class="pd-scr"><div class="pd-top">ARC DETAILING</div><div class="pd-ok big">✓</div><div class="pd-h">Auto gotowe!</div><p class="pd-p">Zapraszamy po odbiór.</p><div class="pd-card"><div><span>Do zapłaty</span><b class="g big">290 zł</b></div></div><div class="pd-btn">Zobacz zdjęcia</div></div>
+    </div></div></div>
+  <ol class="journey" data-journey>
+    <li class="rv on"><b>1</b><h3>Rezerwacja w 1 minutę</h3><p>Wybierasz usługi i proponujesz termin. Potwierdzenie dostajesz e-mailem razem z plikiem do kalendarza.</p></li>
     <li class="rv" style="--d:.06s"><b>2</b><h3>Przypomnienie</h3><p>Dzień przed wizytą przypominamy o terminie – nic nie wypadnie Ci z głowy.</p></li>
     <li class="rv" style="--d:.12s"><b>3</b><h3>Zdjęcia postępu</h3><p>Na stronie swojego zlecenia widzisz status i zdjęcia z kolejnych etapów pracy.</p></li>
     <li class="rv" style="--d:.18s"><b>4</b><h3>„Auto gotowe”</h3><p>E-mail z kwotą i zaproszeniem po odbiór. Protokół przyjęcia auta w PDF.</p></li>
   </ol>
+  </div>
   <div class="cta-row rv" style="margin-top:26px"><a class="btn gold" href="${BOOKING_URL}">Zarezerwuj termin →</a></div>
   ${`<p class="alt">albo: <a href="tel:${BIZ.phoneIntl}">zadzwoń ${BIZ.phone}</a> · <a href="${BIZ.whatsapp}" rel="noopener">WhatsApp</a></p>`}
 </div></section>
@@ -289,7 +298,7 @@ function servicePage(p) {
 </div></section>
 
 <section class="sec-line"><div class="wrap"><div class="rv"><p class="kicker">Ceny orientacyjne</p><h2>Zakres dopasowany do stanu auta.</h2><p class="lead">${FINAL_NOTE}. Konfigurator pozwala szybko poznać orientacyjny koszt dla Twojego auta.</p></div>
-  ${p.tiers ? coatingCards() : ''}<div class="prices"${p.tiers ? ' hidden' : ''}>${p.prices.map((x, i) => `<div class="price rv" style="--d:${i * 0.08}s"><h3>${esc(x.name)}</h3><p class="muted" style="margin:0">${esc(x.text)}</p><div class="amt">${x.from ? `od ${zl(x.from)}` : 'wycena indywidualna'}</div><a class="btn ghost sm" href="${bookingLink({ uslugi: x.book })}">Umów termin</a></div>`).join('')}</div>
+  ${p.tiers ? `<div class="years rv"><strong>do <span data-count="5">5</span> lat</strong><span>ochrony lakieru – deklarowana trwałość powłoki ARC Signature</span></div>` + coatingCards() : ''}<div class="prices"${p.tiers ? ' hidden' : ''}>${p.prices.map((x, i) => `<div class="price rv" style="--d:${i * 0.08}s"><h3>${esc(x.name)}</h3><p class="muted" style="margin:0">${esc(x.text)}</p><div class="amt">${x.from ? `od ${zl(x.from)}` : 'wycena indywidualna'}</div><a class="btn ghost sm" href="${bookingLink({ uslugi: x.book })}">Umów termin</a></div>`).join('')}</div>
   <p class="finalnote">${FINAL_NOTE}. Ceny dla małego auta; większe auta wyceniamy proporcjonalnie.</p>
 </div></section>
 

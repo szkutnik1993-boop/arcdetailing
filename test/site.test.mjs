@@ -133,6 +133,17 @@ test('pakiety, powłoki (3 poziomy), chemia, bony, ikony, DetailDesk w stopce', 
   assert.deepEqual(ids, [['ceramika', 800], ['ceramika-premium', 1500], ['ceramika-signature', 2500]]);
 });
 
+test('animacje: telefon z 4 ekranami i powiadomieniem, licznik 5 lat, przycisk rezerwacji bez chowania', () => {
+  const h = html('index.html');
+  assert.equal((h.match(/class="pd-scr( on)?"/g) || []).length, 4);
+  assert.match(h, /Rezerwacja potwierdzona[\s\S]*Przypomnienie[\s\S]*Postęp prac[\s\S]*Auto gotowe!/);
+  assert.match(h, /data-push[\s\S]*ARC Detailing[\s\S]*Twoje auto jest gotowe/);
+  assert.match(h, /data-count="5"/);
+  assert.match(html('zabezpieczenie-lakieru-plonsk/index.html'), /do <span data-count="5">5<\/span> lat/);
+  assert.ok(!h.includes('sticky-cta.hide'), 'przycisk rezerwacji nie chowa się');
+  assert.match(h, /prefers-reduced-motion/);
+});
+
 test('mapa witryny z usługami i realizacjami, robots, CNAME', () => {
   const s = html('sitemap.xml');
   for (const u of ['/', '/korekta-lakieru-plonsk/', '/zabezpieczenie-lakieru-plonsk/', '/detailing-wnetrza-plonsk/', '/realizacje/']) assert.ok(s.includes(`<loc>https://arcdetailing.pl${u}</loc>`), u);

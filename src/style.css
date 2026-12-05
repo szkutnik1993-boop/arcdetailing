@@ -153,6 +153,59 @@ section{padding:72px 0}
 .alt a{color:#d6d3cb}
 .sticky-cta{display:none}
 
+/* hero: subtelny refleks światła (tylko po pierwszym ruchu, bez ograniczonego ruchu) */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-30%;bottom:-30%;left:-45%;width:35%;background:linear-gradient(100deg,transparent,rgba(216,182,100,.07) 45%,rgba(255,240,200,.05) 50%,transparent);transform:translateX(0) rotate(10deg);pointer-events:none;opacity:0}
+.live .hero::before{opacity:1;animation:sweep 9s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(0) rotate(10deg)}55%,100%{transform:translateX(480%) rotate(10deg)}}
+.hero .wrap{position:relative}
+
+/* „Jak wygląda wizyta”: telefon */
+.journey-wrap{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center;margin-top:26px}
+.journey-wrap .journey{grid-template-columns:1fr;margin:0;gap:12px}
+.journey-wrap .journey li{cursor:pointer;transition:border-color .35s,box-shadow .35s,background .35s}
+.journey-wrap .journey li::after{display:none}
+.journey-wrap .journey li b{background:#2a2a2a;color:#cfccc4;transition:background .35s,color .35s}
+.journey-wrap .journey li.on{border-color:var(--gold);box-shadow:0 0 0 1px rgba(216,182,100,.35),0 10px 40px -18px rgba(216,182,100,.55);background:radial-gradient(120% 140% at 0% 0%,rgba(216,182,100,.12),transparent 60%),var(--card)}
+.journey-wrap .journey li.on b{background:var(--gold);color:#16120a}
+.pd-col{display:grid;justify-items:center}
+.pd{position:relative;width:270px;height:550px;border-radius:44px;padding:11px;background:linear-gradient(145deg,#2c2f34,#0b0c0d 60%);box-shadow:0 0 0 1.5px #3a3d42 inset,0 30px 80px -20px rgba(0,0,0,.9),0 0 90px -30px rgba(216,182,100,.35)}
+.pd::before{content:'';position:absolute;top:20px;left:50%;width:84px;height:24px;margin-left:-42px;background:#000;border-radius:20px;z-index:5}
+.pd-screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:#0c0c0c}
+.pd-scr{position:absolute;inset:0;padding:56px 18px 18px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+.pd-scr.on{opacity:1;transform:none}
+.pd-top{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:800}
+.pd-h{font-size:22px;font-weight:900;line-height:1.15}
+.pd-p{margin:0;font-size:14px;color:#cfccc4}
+.pd-p b{color:var(--text)}
+.pd-ok,.pd-bell{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;background:rgba(95,191,122,.15);color:#5fbf7a;border:2px solid #5fbf7a}
+.pd-bell{background:var(--goldsoft);border-color:var(--gold);font-size:22px}
+.pd-ok.big{width:72px;height:72px;font-size:34px;background:#5fbf7a;color:#0b1a10}
+.pd-card{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.pd-card div{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.pd-card span{color:var(--muted)}
+.pd-card b.g{color:var(--gold)}
+.pd-card b.big{font-size:22px}
+.pd-btn{margin-top:auto;text-align:center;background:var(--gold);color:#16120a;font-weight:800;border-radius:12px;padding:12px;font-size:15px}
+.pd-btn.ghost{background:transparent;border:1px solid #3a3a3a;color:var(--text)}
+.pd-status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--gold);font-weight:700}
+.pd-status i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(216,182,100,.2)}
+.pd-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pd-photos span{aspect-ratio:3/4;border-radius:8px;background:#222 center/cover no-repeat}
+.pd-push{position:absolute;top:10px;left:8px;right:8px;z-index:6;display:flex;align-items:center;gap:10px;background:#f2f1ec;color:#111;border-radius:16px;padding:10px 12px;box-shadow:0 12px 30px rgba(0,0,0,.6);transform:translateY(-150%);transition:transform .55s cubic-bezier(.2,1.2,.4,1)}
+.pd-push.show{transform:none}
+.pd-push i{width:30px;height:30px;border-radius:8px;background:url(/img/arc-emblem-96.webp) center/cover,#000;flex:none}
+.pd-push b{display:block;font-size:13px}
+.pd-push span{display:block;font-size:13px;color:#333}
+.pd-push em{margin-left:auto;font-style:normal;font-size:11px;color:#777;align-self:flex-start}
+
+/* licznik „do 5 lat ochrony” */
+.years{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:22px}
+.years strong{font-size:clamp(40px,6vw,58px);font-weight:900;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.years span{color:#c9c6be;font-size:15px}
+.years.sm{margin:2px 0 0;gap:8px}
+.years.sm strong{font-size:30px}
+
 /* hero: wideo / zdjęcie */
 .hero-media{justify-self:center;text-align:center}
 .hero-media img{width:min(380px,80vw);height:auto;aspect-ratio:1;filter:drop-shadow(0 20px 60px rgba(216,182,100,.18))}
@@ -184,6 +237,10 @@ section{padding:72px 0}
 .fine{font-size:13px;color:var(--muted);margin:14px 0 0}
 .v-ico{color:var(--gold)}
 .tier .btn{align-self:flex-start}
+.tier,.pack{transition:translate .3s ease,scale .3s ease,box-shadow .3s ease,border-color .3s ease}
+.tier:hover,.pack:hover{translate:0 -4px;border-color:rgba(216,182,100,.8);box-shadow:0 0 0 1px rgba(216,182,100,.35),0 18px 50px -20px rgba(216,182,100,.6)}
+.tier.featured{box-shadow:0 0 0 1px rgba(216,182,100,.35),0 18px 60px -24px rgba(216,182,100,.55)}
+@media (min-width:901px){.tier.featured{scale:1.03}}
 
 /* odbiór i dostawa */
 .pick{display:grid;grid-template-columns:1fr 1fr .9fr;gap:16px;margin-top:24px}
@@ -245,9 +302,9 @@ footer a{color:#cfccc4}
   .nav,.tel{display:none}
   .top .btn.sm{display:none}
   .sticky-cta{display:flex;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;min-height:56px;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .3s ease,opacity .3s ease}
-  .sticky-cta.hide{transform:translateY(140%);opacity:0;pointer-events:none}
   body{padding-bottom:90px}
   .journey{grid-template-columns:1fr}
+  .journey-wrap{grid-template-columns:1fr;gap:26px}
   .pick{grid-template-columns:1fr}
   .journey li:not(:last-child)::after{content:'↓';right:auto;left:30px;top:auto;bottom:-15px}
   .hero .wrap,.svc-hero .wrap,.cfg,.visit,.contact,.two{grid-template-columns:1fr}
