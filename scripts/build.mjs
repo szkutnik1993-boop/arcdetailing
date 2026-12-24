@@ -1,6 +1,6 @@
 // Buduje statyczną stronę arcdetailing.pl do dist/ (GitHub Pages). Uruchom: npm run build
 import { mkdirSync, rmSync, writeFileSync, readFileSync, cpSync, existsSync } from 'node:fs';
-import { SITE, BIZ, BOOKING_URL, bookingLink, SIZES, SERVICES, ADDONS, FINAL_NOTE, FROM, REALIZACJE, OPINIE, HOME_FAQ, SERVICE_PAGES, PICKUP, COATINGS, COATING_NOTE, PACKAGES, CHEMIA } from '../src/content.mjs';
+import { SITE, BIZ, BOOKING_URL, bookingLink, SIZES, SERVICES, ADDONS, FINAL_NOTE, PRICE_PROMISE, FROM, REALIZACJE, OPINIE, HOME_FAQ, SERVICE_PAGES, PICKUP, COATINGS, COATING_NOTE, PACKAGES, CHEMIA } from '../src/content.mjs';
 import { configuratorCar } from '../src/cars.mjs';
 
 const OUT = 'dist';
@@ -30,7 +30,7 @@ const heroMedia = () => HERO_VIDEO
   : HERO_IMG
     ? '<div class="hero-media has-media"><img src="/media/hero.webp" width="1280" height="800" alt="Auto po detailingu w ARC Detailing" fetchpriority="high"></div>'
     : '<div class="hero-media" data-placeholder="hero.mp4 / hero.webp"><span class="em-big"><img src="/img/arc-emblem-520.webp" width="520" height="520" alt="Logo ARC Detailing Płońsk – Clean &amp; Slick" fetchpriority="high"></span><p>PRECYZJA W KAŻDYM DETALU</p></div>';
-const coatingCards = () => `<div class="tiers">${COATINGS.map((c, i) => `<div class="tier rv${c.featured ? ' featured' : ''}" style="--d:${i * 0.08}s">${c.featured ? '<span class="badge">Najczęściej wybierana</span>' : ''}<div class="tier-name">${esc(c.tier)}</div><h3>${esc(c.product)}</h3><p class="muted">${esc(c.desc)}</p><div class="dur">Deklarowana trwałość: <b>${esc(c.durability)}</b></div><div class="amt">od ${zl(c.from)}</div><a class="btn ${c.featured ? 'gold' : 'ghost'} sm" href="${bookingLink({ uslugi: c.id })}">Zarezerwuj</a></div>`).join('')}</div><p class="fine rv">${esc(COATING_NOTE)}</p>`;
+const coatingCards = () => `<div class="tiers">${COATINGS.map((c, i) => `<div class="tier rv${c.featured ? ' featured' : ''}" style="--d:${i * 0.08}s">${c.featured ? '<span class="badge">Najczęściej wybierana</span>' : ''}<div class="tier-name">${esc(c.tier)}</div><h3>${esc(c.product)}</h3><p class="muted">${esc(c.desc)}</p><div class="dur">Deklarowana trwałość: <b>${esc(c.durability)}</b></div><div class="amt">od ${zl(c.from)}</div><a class="btn ${c.featured ? 'gold' : 'ghost'} sm" href="${bookingLink({ uslugi: c.id })}">Zarezerwuj termin</a></div>`).join('')}</div><p class="fine rv">${esc(COATING_NOTE)}</p>`;
 
 const LAMP_HTML = () => `<section class="sec-line" id="lampa"><div class="wrap">
   <div class="rv"><p class="kicker">Lampa inspekcyjna</p><h2>Zobacz to, co widzimy <em>pod lampą.</em></h2><p class="lead">W zwykłym świetle rysy łatwo przeoczyć. Przesuń palcem lub kursorem po lakierze, żeby poświecić lampą – a potem przełącz na stan po korekcie. Zdjęcia z naszej realizacji.</p></div>
@@ -46,7 +46,7 @@ const LAMP_HTML = () => `<section class="sec-line" id="lampa"><div class="wrap">
         <button type="button" data-lamp-state="po" aria-pressed="false">Po korekcie</button>
       </div>
       <p class="muted">Ten sam fragment czarnego lakieru. Przed korektą lampa wyciąga swirle i rysy po myciu, po korekcie odbicie jest czyste i głębokie.</p>
-      <a class="btn gold sm" href="${bookingLink({ uslugi: 'one-step' })}">Zarezerwuj korektę</a>
+      <a class="btn gold sm" href="${bookingLink({ uslugi: 'one-step' })}">Zarezerwuj termin</a>
     </div>
   </div>
 </div></section>
@@ -55,7 +55,7 @@ const DROPS_HTML = () => `<section class="sec-line" id="hydrofobowosc"><div clas
   <div class="rv"><p class="kicker">Efekt powłoki</p><h2>Woda się perli <em>i spływa.</em></h2><p class="lead">Powłoka ceramiczna sprawia, że woda zbiera się w krople i spływa, zabierając część brudu. Poniżej porównanie deklarowanej trwałości naszych powłok.</p></div>
   <div class="beads rv" data-beads aria-hidden="true">${Array.from({ length: 16 }, (_, i) => `<i style="--x:${(i * 41 + 7) % 93 + 2}%;--y:${(i * 29 + 11) % 62 + 5}%;--s:${8 + ((i * 7) % 14)}px;--d:${((i * 13) % 10) / 10}s;--f:${18 + ((i * 11) % 60)}px"></i>`).join('')}</div>
   <div class="bars" data-bars>
-    ${[['CarPro CQuartz UK 3.0', 'do 2 lat', 24], ['Gyeon Q² Syncro EVO', 'do 50 miesięcy / 50 000 km', 50], ['Gtechniq CSL + EXO v5', 'do 5 lat', 60]].map(([n, t, m], i) => `<div class="dbar rv" style="--d:${i * 0.08}s"><div class="bar-head"><span>${esc(n)}</span><b>${esc(t)}</b></div><div class="bar-track"><i style="--w:${Math.round((m / 60) * 100)}%"></i></div></div>`).join('')}
+    ${[['Powłoka Start (CarPro CQuartz)', 'do 2 lat', 24], ['Powłoka Pro (Gyeon Q² Syncro EVO)', 'do 50 miesięcy / 50 000 km', 50], ['Powłoka ARC Signature (Gtechniq CSL + EXO v5)', 'do 5 lat', 60]].map(([n, t, m], i) => `<div class="dbar rv" style="--d:${i * 0.08}s"><div class="bar-head"><span>${esc(n)}</span><b>${esc(t)}</b></div><div class="bar-track"><i style="--w:${Math.round((m / 60) * 100)}%"></i></div></div>`).join('')}
     <p class="fine">${esc(COATING_NOTE)}</p>
   </div>
 </div></section>
@@ -64,7 +64,7 @@ const DROPS_HTML = () => `<section class="sec-line" id="hydrofobowosc"><div clas
 const BUSINESS_ID = `${SITE}/#arc`;
 const business = {
   '@context': 'https://schema.org',
-  '@type': 'AutoWash',
+  '@type': ['AutoRepair', 'LocalBusiness'],
   '@id': BUSINESS_ID,
   name: 'ARC Detailing Płońsk',
   description: 'Detailing samochodowy w Arcelinie koło Płońska: korekta i zabezpieczenie lakieru, powłoki ceramiczne (CarPro, Gyeon, Gtechniq), detailing wnętrza, pranie tapicerki, odbiór i dostawa auta. Pracujemy po wcześniejszym umówieniu.',
@@ -75,7 +75,7 @@ const business = {
   email: BIZ.email,
   priceRange: 'od 150 zł',
   currenciesAccepted: 'PLN',
-  address: { '@type': 'PostalAddress', addressLocality: BIZ.locality, postalCode: BIZ.postalCode, addressRegion: BIZ.region, addressCountry: 'PL' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Arcelin', addressLocality: BIZ.locality, postalCode: BIZ.postalCode, addressRegion: BIZ.region, addressCountry: 'PL' },
   geo: { '@type': 'GeoCoordinates', latitude: BIZ.geo.lat, longitude: BIZ.geo.lon },
   areaServed: [
     { '@type': 'City', name: 'Płońsk' },
@@ -85,7 +85,7 @@ const business = {
   makesOffer: [
     ['Detailing wnętrza', FROM.wnetrze], ['Pranie tapicerki', FROM.tapicerka], ['Korekta lakieru One Step', FROM.oneStep],
     ['Korekta lakieru Two Step', FROM.twoStep], ['Powłoka ceramiczna', FROM.ceramika],
-    ...COATINGS.slice(1).map((c) => [`Powłoka ceramiczna ${c.tier} – ${c.product}`, c.from]),
+    ...COATINGS.slice(1).map((c) => [`${c.tier} (${c.product})`, c.from]),
     ...PACKAGES.map((p) => [`Pakiet ${p.name}`, packPrice(p)]),
   ].map(([name, price]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name }, priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'PLN' } })),
 };
@@ -93,10 +93,12 @@ const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'Breadcr
 
 // ---------- układ ----------
 const header = () => `<header class="top"><div class="wrap">
-  <a class="logo" href="/"><span class="em"><img src="/img/arc-emblem-96.webp" width="48" height="48" alt=""></span><span><b>ARC <span>DETAILING</span></b><small>PŁOŃSK</small></span></a>
-  <nav class="nav" aria-label="Menu"><a href="/realizacje/">Efekty</a><a href="/#wycena">Wycena online</a><a href="/#aplikacja">Jak to działa</a><a href="/#dojazd">Dojazd</a><a href="/#kontakt">Kontakt</a></nav>
+  <a class="logo" href="/"><span class="em"><img src="/img/arc-emblem-96.webp" width="48" height="48" alt="ARC Detailing – strona główna"></span><span class="logo-txt" aria-hidden="true"><b>ARC <span>DETAILING</span></b><small>PŁOŃSK</small></span></a>
+  <nav class="nav" id="menu" aria-label="Menu"><a href="/realizacje/">Realizacje</a><a href="/#wycena">Wycena online</a><a href="/#aplikacja">Jak to działa</a><a href="/#dojazd">Dojazd</a><a href="/#kontakt">Kontakt</a><a class="nav-tel" href="tel:${BIZ.phoneIntl}">Zadzwoń: ${BIZ.phone}</a></nav>
   <a class="tel" href="tel:${BIZ.phoneIntl}"><small>KONTAKT</small><b>${BIZ.phone}</b></a>
-  <a class="btn gold sm" href="${BOOKING_URL}">Zarezerwuj</a>
+  <a class="btn gold sm" href="${BOOKING_URL}">Zarezerwuj termin</a>
+  <a class="tel-ico" href="tel:${BIZ.phoneIntl}" aria-label="Zadzwoń: ${BIZ.phone}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" data-burger><span></span><span></span><span></span></button>
 </div></header>`;
 
 const footer = () => `<a class="sticky-cta btn gold" href="${BOOKING_URL}" data-sticky>Zarezerwuj termin</a>
@@ -148,7 +150,7 @@ ${scripts}
 const slider = (r, { first = false } = {}) => {
   const src = (k, w) => `/img/realizacje/${r.file}-${k}-${w}.webp`;
   const img = (k, cls, alt) => `<img${cls ? ` class="${cls}"` : ''} src="${src(k, 900)}" srcset="${src(k, 600)} 600w, ${src(k, 900)} 900w" sizes="(max-width: 900px) calc(100vw - 40px), 360px" width="900" height="1200" loading="lazy" decoding="async" alt="${esc(alt)}">`;
-  return `<div class="ba" style="--pos:50%">${img('przed', '', r.alt[0])}${img('po', 'after', r.alt[1])}<div class="ba-line" aria-hidden="true"></div><span class="ba-tag l" aria-hidden="true">PRZED</span><span class="ba-tag r" aria-hidden="true">PO</span><input type="range" min="0" max="100" value="50" aria-label="Przeciągnij, żeby porównać przed i po – ${esc(r.title)}"></div>`;
+  return `<div class="ba" style="--pos:50%">${img('przed', '', r.alt[0])}${img('po', 'after', r.alt[1])}<div class="ba-line" aria-hidden="true"></div><span class="ba-tag l" aria-hidden="true">PRZED</span> <span class="ba-tag r" aria-hidden="true">PO</span><input type="range" min="0" max="100" value="50" aria-label="Przeciągnij, żeby porównać przed i po – ${esc(r.title)}"></div>`;
 };
 const realCard = (r, i, h = 'h3') => `<figure class="real rv" style="--d:${(i % 3) * 0.08}s">${slider(r)}<figcaption><div class="svc">${esc(r.service)}</div><${h} class="rt">${esc(r.title)}</${h}><p>${esc(r.text)}</p></figcaption></figure>`;
 const faqHtml = (list) => `<div class="faq">${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><div class="ans">${esc(a)}</div></details>`).join('')}</div>`;
@@ -167,12 +169,12 @@ const reviewsHtml = () => {
 const contactSection = (extra = '') => `<section id="kontakt" class="sec-line"><div class="wrap contact">
   <div class="rv"><p class="kicker">Kontakt</p><h2>Porozmawiajmy o Twoim aucie.</h2>
   <ul class="cinfo"><li><b>ARC Detailing</b> · Arcelin, 09-100 Płońsk</li><li class="muted">Pracujemy po wcześniejszym umówieniu</li><li><a href="tel:${BIZ.phoneIntl}">${BIZ.phone}</a></li><li><a href="mailto:${BIZ.email}">${BIZ.email}</a></li><li><a href="${BIZ.instagram}" rel="noopener">${BIZ.instagramHandle}</a></li></ul></div>
-  <div class="cbtns rv" style="--d:.1s"><a class="btn gold" href="${BOOKING_URL}">Ustalmy termin →</a><a class="btn ghost" href="tel:${BIZ.phoneIntl}">Zadzwoń: ${BIZ.phone}</a><a class="btn ghost" href="${BIZ.whatsapp}" rel="noopener">WhatsApp</a>${extra}</div>
+  <div class="cbtns rv" style="--d:.1s"><a class="btn gold" href="${BOOKING_URL}">Zarezerwuj termin</a><a class="btn ghost" href="tel:${BIZ.phoneIntl}">Zadzwoń: ${BIZ.phone}</a><a class="btn ghost" href="${BIZ.whatsapp}" rel="noopener">WhatsApp</a>${extra}</div>
 </div></section>`;
 
 // ---------- strona główna ----------
 function home() {
-  const svcBtn = (s) => `<button type="button" class="opt" data-svc="${s.id}" aria-pressed="false"><span class="chk" aria-hidden="true"></span><span class="t"><b>${esc(s.name)}</b><small>${esc(s.desc)}</small></span><span class="p">od ${zl(s.price)}</span></button>`;
+  const svcBtn = (s) => `<button type="button" class="opt" data-svc="${s.id}" aria-pressed="false"><span class="chk" aria-hidden="true"></span><span class="t"><b>${esc(s.name)}</b><small>${esc(s.desc)}</small></span><span class="p">${s.requires ? '+' + zl(s.price) : s.sizePrices ? zl(s.sizePrices.sedan) : 'od ' + zl(s.price)}</span></button>`;
   const cats = [...new Set(SERVICES.map((s) => s.cat))];
   const rev = reviewsHtml();
   const body = `
@@ -180,9 +182,9 @@ function home() {
   <div>
     <p class="kicker">ARC Detailing · Płońsk / Arcelin i okolice</p>
     <h1>Detailing samochodowy w Płońsku. <em>Korekta, ochrona i wnętrze.</em></h1>
-    <p class="lead">Korekta i polerowanie lakieru. Powłoki ceramiczne i inne zabezpieczenia. Detailing wnętrza. Dobierz zakres do swojego auta i poznaj orientacyjną cenę.</p>
-    <div class="cta-row"><a class="btn gold" href="${BOOKING_URL}">Zarezerwuj termin →</a><a class="btn ghost" href="#wycena">Wyceniam swoje auto ↓</a></div>
-    <p class="note">Sprawdź orientacyjny koszt w około minutę. Bez konta i bez zobowiązań. ${FINAL_NOTE}.</p>
+    <p class="lead">Korekta lakieru, powłoki ceramiczne i detailing wnętrza w Arcelinie k. Płońska. Pakiety od ${zl(PACKAGES[0].price)}, odbiór auta spod domu.</p>
+    <div class="cta-row"><a class="btn gold" href="${BOOKING_URL}">Zarezerwuj termin</a><a class="btn ghost" href="/#wycena">Sprawdź cenę w 1 minutę</a></div>
+    <ul class="trust"><li>CarPro · Gyeon · Gtechniq</li><li>Odbiór auta w Płońsku gratis od 800 zł</li><li>Zdjęcia postępu w telefonie</li></ul>
     ${`<p class="alt">albo: <a href="tel:${BIZ.phoneIntl}">zadzwoń ${BIZ.phone}</a> · <a href="${BIZ.whatsapp}" rel="noopener">WhatsApp</a></p>`}
   </div>
   ${heroMedia()}
@@ -191,8 +193,8 @@ function home() {
 
 <section id="wycena"><div class="wrap">
   <div class="rv"><p class="kicker">Konfigurator ARC</p><h2>Twoje auto. <em>Twój pakiet.</em></h2><p class="lead">Bez zobowiązań. Bez konta. Na końcu od razu wybierzesz termin.</p></div>
-  <div class="packs">${PACKAGES.map((p, i) => `<div class="pack rv${p.featured ? ' featured' : ''}" style="--d:${i * 0.08}s">${p.featured ? '<span class="badge">Najczęściej wybierany</span>' : ''}<div class="tier-name">Pakiet</div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.tagline)}</p><ul>${p.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${p.coatings ? `<div class="upg"><b>Wybierz powłokę:</b><ul class="coat-opts">${p.coatings.map((x) => `<li><a href="${bookingLink({ uslugi: x.book })}"><span>${esc(x.name)}<small>${esc(x.note)}</small></span><b>od ${zl(x.price)}</b></a></li>`).join('')}</ul><p class="fine">${esc(COATING_NOTE)}</p></div>` : ''}<div class="amt">od ${zl(packPrice(p))}</div><div class="pack-btns"><a class="btn ${p.featured ? 'gold' : 'ghost'} sm" href="${bookingLink({ uslugi: p.id })}">Zarezerwuj pakiet</a><button type="button" class="link" data-pack="${p.id}">Dopasuj w konfiguratorze ↓</button></div></div>`).join('')}</div>
-  <p class="fine rv" style="margin-top:10px">Ceny „od” dla sedana / kombi – dokładną cenę dla Twojego auta pokaże konfigurator. ${FINAL_NOTE}.</p>
+  <div class="packs">${PACKAGES.map((p, i) => `<div class="pack rv${p.featured ? ' featured' : ''}" style="--d:${i * 0.08}s">${p.featured ? '<span class="badge">Najczęściej wybierany</span>' : ''}<div class="tier-name">Pakiet</div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.tagline)}</p><ul>${p.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${p.coatings ? `<div class="upg"><b>Wybierz powłokę:</b><ul class="coat-opts">${p.coatings.map((x) => `<li><a href="${bookingLink({ uslugi: x.book })}"><span>${esc(x.name)}<small>${esc(x.note)}</small></span><b>od ${zl(x.price)}</b></a></li>`).join('')}</ul><p class="fine">${esc(COATING_NOTE)}</p></div>` : ''}<div class="amt">od ${zl(packPrice(p))}</div><div class="pack-btns"><a class="btn ${p.featured ? 'gold' : 'ghost'} sm" href="${bookingLink({ uslugi: p.id })}">Zarezerwuj termin</a><button type="button" class="link" data-pack="${p.id}">Dopasuj w konfiguratorze ↓</button></div></div>`).join('')}</div>
+  <p class="fine rv" style="margin-top:10px">Ceny „od” dla sedana / kombi – dokładną cenę dla Twojego auta pokaże konfigurator.</p>
   <div class="cfg" data-cfg>
     <div class="cfg-main rv">
       <div class="cfg-head"><span data-stepno>Krok 1 z 4</span><span data-steptitle>Twoje auto</span></div>
@@ -214,19 +216,20 @@ function home() {
       </div>
       <div class="cfg-step" data-title="Twój pakiet">
         <h3>Twój pakiet jest gotowy.</h3>
-        <p>Wybierz termin w kalendarzu – pakiet i auto przeniesiemy do rezerwacji automatycznie. ${FINAL_NOTE}.</p>
+        <p>Wybierz termin w kalendarzu – pakiet i auto przeniesiemy do rezerwacji automatycznie.</p>
         <div class="avcal" data-avcal hidden></div>
-        <div class="pack-actions"><a class="btn gold" data-book href="${BOOKING_URL}">Ustalmy termin →</a><a class="btn ghost" data-wa href="${BIZ.whatsapp}" rel="noopener">Zapytaj o pakiet na WhatsApp</a></div>
+        <div class="pack-actions"><a class="btn gold" data-book href="${BOOKING_URL}">Zarezerwuj termin</a><a class="btn ghost" data-wa href="${BIZ.whatsapp}" rel="noopener">Zapytaj o pakiet na WhatsApp</a></div>
       </div>
       <div class="cfg-nav"><button type="button" class="btn ghost" data-back>← Wstecz</button><button type="button" class="btn gold" data-next>Dalej →</button></div>
     </div>
-    <aside class="sum rv" style="--d:.1s" aria-live="polite"><small>Twój pakiet ARC</small>${configuratorCar()}<div class="parts" aria-hidden="true"><span data-part="paint">Lakier</span><span data-part="wheel">Felgi</span><span data-part="glass">Szyby</span><span data-part="int">Wnętrze</span></div><div class="muted" data-sum-size style="font-size:14px;margin-top:4px">Sedan / kombi</div><ul data-sum></ul><div class="total"><span>Cena orientacyjna</span><b data-total>–</b></div><p class="final">${FINAL_NOTE}. Najpierw ustalamy zakres, potem dbamy o detale.</p></aside>
+    <aside class="sum rv" style="--d:.1s" aria-live="polite"><small>Twój pakiet ARC</small>${configuratorCar()}<div class="parts" aria-hidden="true"><span data-part="paint">Lakier</span><span data-part="wheel">Felgi</span><span data-part="glass">Szyby</span><span data-part="int">Wnętrze</span></div><div class="muted" data-sum-size style="font-size:14px;margin-top:4px">Sedan / kombi</div><ul data-sum></ul><div class="total"><span>Cena orientacyjna</span><b data-total>–</b></div></aside>
   </div>
+  <p class="promise rv">${esc(PRICE_PROMISE)}</p>
   <noscript><p class="lead">Konfigurator wymaga JavaScriptu. <a href="${BOOKING_URL}">Przejdź do rezerwacji</a> albo zadzwoń: ${BIZ.phone}.</p></noscript>
 </div></section>
 
-<section id="efekty" class="sec-line"><div class="wrap">
-  <div class="rv"><p class="kicker">Prawdziwe realizacje ARC</p><h2>Prawdziwe realizacje. <em>Rzeczywiste efekty.</em></h2><p class="hint">‹ Przeciągnij suwak, żeby zobaczyć efekt ›</p></div>
+<section id="realizacje" class="sec-line"><div class="wrap">
+  <div class="rv"><p class="kicker">Realizacje</p><h2>Realizacje <em>przed i po.</em></h2><p class="hint">‹ Przeciągnij suwak, żeby zobaczyć efekt ›</p></div>
   <div class="gal">${REALIZACJE.slice(0, 3).map((r, i) => realCard(r, i)).join('')}</div>
   <div class="more rv"><a class="btn ghost" href="/realizacje/">Zobacz wszystkie realizacje (${REALIZACJE.length}) →</a></div>
   <div class="chem rv"><p>Pracujemy na profesjonalnej chemii</p><ul>${CHEMIA.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>
@@ -241,7 +244,6 @@ ${rev.section}
     <div class="card rv" style="--d:.08s"><h3>Zabezpieczenie lakieru</h3><div class="years sm"><strong><small>do</small> <span class="num" data-count="5">5</span> <small>lat</small></strong><span>ochrony</span></div><p>Powłoka ceramiczna, wosk lub sealant dobrane do przygotowania powierzchni i sposobu użytkowania auta.</p><ul class="from"><li>Powłoka ceramiczna<b>od ${zl(FROM.ceramika)}</b></li></ul><a class="go" href="/zabezpieczenie-lakieru-plonsk/">Sprawdź usługę →</a></div>
     <div class="card rv" style="--d:.16s"><h3>Detailing wnętrza</h3><p>Odświeżenie kabiny, dokładne czyszczenie oraz pranie tapicerki w ustalonym zakresie.</p><ul class="from"><li>Wnętrze<b>od ${zl(FROM.wnetrze)}</b></li><li>Pranie tapicerki<b>od ${zl(FROM.tapicerka)}</b></li></ul><a class="go" href="/detailing-wnetrza-plonsk/">Sprawdź usługę →</a></div>
   </div>
-  <p class="finalnote rv">${FINAL_NOTE}.</p>
 </div></section>
 
 <section id="aplikacja" class="sec-line"><div class="wrap">
@@ -252,7 +254,7 @@ ${rev.section}
       <div class="pd-scr on"><div class="pd-top">ARC DETAILING</div><div class="pd-ok">✓</div><div class="pd-h">Rezerwacja potwierdzona</div><div class="pd-card"><div><span>Auto</span><b>Audi A4</b></div><div><span>Usługa</span><b>Mycie + wosk</b></div><div><span>Termin</span><b class="g">sob. 10:00</b></div></div><div class="pd-btn">Dodaj do kalendarza</div></div>
       <div class="pd-scr"><div class="pd-top">ARC DETAILING</div><div class="pd-bell">🔔</div><div class="pd-h">Przypomnienie</div><p class="pd-p">Jutro o <b>10:00</b> czekamy na Twoje Audi A4.</p><div class="pd-card"><div><span>Gdzie</span><b>Arcelin, Płońsk</b></div><div><span>Usługa</span><b>Mycie + wosk</b></div></div><div class="pd-btn ghost">Zobacz zlecenie</div></div>
       <div class="pd-scr"><div class="pd-top">ARC DETAILING</div><div class="pd-h">Postęp prac</div><div class="pd-status"><i></i>W trakcie</div><div class="pd-photos"><span style="background-image:url(/img/realizacje/granatowy-lakier-przed-600.webp)"></span><span style="background-image:url(/img/realizacje/granatowy-lakier-po-600.webp)"></span><span style="background-image:url(/img/realizacje/korekta-czarnego-lakieru-po-600.webp)"></span></div><p class="pd-p">Mycie ✓ · Korekta ✓ · Powłoka…</p></div>
-      <div class="pd-scr"><div class="pd-top">ARC DETAILING</div><div class="pd-ok big">✓</div><div class="pd-h">Auto gotowe!</div><p class="pd-p">Zapraszamy po odbiór.</p><div class="pd-card"><div><span>Do zapłaty</span><b class="g big">290 zł</b></div></div><div class="pd-btn">Zobacz zdjęcia</div></div>
+      <div class="pd-scr"><div class="pd-top">ARC DETAILING</div><div class="pd-ok big">✓</div><div class="pd-h">Auto gotowe!</div><p class="pd-p">Zapraszamy po odbiór.</p><div class="pd-card"><div><span>Do zapłaty</span><b class="g big">250 zł</b></div></div><div class="pd-btn">Zobacz zdjęcia</div></div>
     </div></div></div>
   <ol class="journey" data-journey>
     <li class="rv on"><b>1</b><h3>Rezerwacja w 1 minutę</h3><p>Wybierasz usługi i proponujesz termin. Potwierdzenie dostajesz e-mailem razem z plikiem do kalendarza.</p></li>
@@ -261,7 +263,7 @@ ${rev.section}
     <li class="rv" style="--d:.18s"><b>4</b><h3>„Auto gotowe”</h3><p>E-mail z kwotą i zaproszeniem po odbiór. Protokół przyjęcia auta w PDF.</p></li>
   </ol>
   </div>
-  <div class="cta-row rv" style="margin-top:26px"><a class="btn gold" href="${BOOKING_URL}">Zarezerwuj termin →</a></div>
+  <div class="cta-row rv" style="margin-top:26px"><a class="btn gold" href="${BOOKING_URL}">Zarezerwuj termin</a></div>
   ${`<p class="alt">albo: <a href="tel:${BIZ.phoneIntl}">zadzwoń ${BIZ.phone}</a> · <a href="${BIZ.whatsapp}" rel="noopener">WhatsApp</a></p>`}
 </div></section>
 
@@ -271,7 +273,7 @@ ${rev.section}
     ${PICKUP.options.map(([t, d], i) => `<div class="pick-opt rv" style="--d:${i * 0.08}s"><span class="pick-ico">${i ? ICON_RIDE : ICON_CAR}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></div>`).join('')}
     <div class="pick-zones rv" style="--d:.16s"><h3>Strefy</h3><ul>${PICKUP.zones.map(([z, p]) => `<li><span>${esc(z)}</span><b>${esc(p)}</b></li>`).join('')}</ul></div>
   </div>
-  <div class="cta-row rv" style="margin-top:22px"><a class="btn gold" href="${BOOKING_URL}">Zarezerwuj z odbiorem →</a></div>
+  <div class="cta-row rv" style="margin-top:22px"><a class="btn gold" href="${BOOKING_URL}">Zarezerwuj termin</a></div>
   <p class="alt">W rezerwacji zaznacz „Potrzebuję odbioru auta” lub „Potrzebuję podwiezienia” i podaj adres. Albo <a href="tel:${BIZ.phoneIntl}">zadzwoń ${BIZ.phone}</a>.</p>
 </div></section>
 
@@ -283,8 +285,8 @@ ${rev.section}
 
 <section id="dojazd" class="sec-line"><div class="wrap visit">
   <div class="rv"><p class="kicker">Jak do nas trafić</p><h2>Arcelin koło Płońska.</h2>
-    <ul class="facts"><li><b>①</b><span><strong>Pracujemy po wcześniejszym umówieniu</strong> – termin i dokładny adres potwierdzamy przy rezerwacji.</span></li><li><b>②</b><span>Obsługujemy <strong>Płońsk, Arcelin i okolice do ${BIZ.radiusKm} km</strong> – możemy też <a href="#odbior">odebrać auto</a>.</span></li><li><b>③</b><span>Najszybciej: wybierz termin online albo zadzwoń.</span></li></ul>
-    <div class="cta-row"><a class="btn gold" href="${BOOKING_URL}">Ustalmy termin</a><a class="btn ghost" href="${GMAPS}" rel="noopener">Otwórz w Mapach Google ↗</a></div>
+    <ul class="facts"><li><b>①</b><span><strong>Pracujemy po wcześniejszym umówieniu</strong> – termin i dokładny adres potwierdzamy przy rezerwacji.</span></li><li><b>②</b><span>Obsługujemy <strong>Płońsk, Arcelin i okolice do ${BIZ.radiusKm} km</strong> – możemy też <a href="/#odbior">odebrać auto</a>.</span></li><li><b>③</b><span>Najszybciej: wybierz termin online albo zadzwoń.</span></li></ul>
+    <div class="cta-row"><a class="btn gold" href="${BOOKING_URL}">Zarezerwuj termin</a><a class="btn ghost" href="${GMAPS}" rel="noopener">Otwórz w Mapach Google ↗</a></div>
   </div>
   <div class="map rv" style="--d:.1s" data-map="${MAP}"><div class="pin"><b>Arcelin · Płońsk</b>Mapa wczyta się po przewinięciu</div></div>
 </div></section>
@@ -314,9 +316,9 @@ function servicePage(p) {
 <div class="wrap crumbs"><a href="/">ARC Detailing</a> › ${esc(p.nav)}</div>
 <section class="svc-hero" style="padding:0"><div class="wrap">
   <div><p class="kicker">${esc(p.kicker)}</p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>
-  <div class="cta-row"><a class="btn gold" href="${book}">Ustalmy termin →</a><a class="btn ghost" href="/#wycena">${esc(p.cta)}</a></div>
+  <div class="cta-row"><a class="btn gold" href="${book}">Zarezerwuj termin</a><a class="btn ghost" href="/#wycena">${esc(p.cta)}</a></div>
   ${`<p class="alt">albo: <a href="tel:${BIZ.phoneIntl}">zadzwoń ${BIZ.phone}</a> · <a href="${BIZ.whatsapp}" rel="noopener">WhatsApp</a></p>`}
-  <p class="note">${p.prices.filter((x) => x.from).map((x) => `${esc(x.name.split(' · ')[0])} od ${zl(x.from)}`).join(' · ')}. ${FINAL_NOTE}.</p></div>
+  <p class="note">${p.prices.filter((x) => x.from).map((x) => `${esc(x.name.split(' · ')[0])} od ${zl(x.from)}`).join(' · ')}.</p></div>
   ${real ? `<figure class="real" style="margin:0">${slider(real)}<figcaption><p class="hint">‹ Przeciągnij, żeby zobaczyć efekt ›</p><p>${esc(p.realNote)}</p></figcaption></figure>` : ''}
 </div></section>
 ${p.slug === 'korekta-lakieru-plonsk' ? LAMP_HTML() : ''}${p.tiers ? DROPS_HTML() : ''}
@@ -329,13 +331,12 @@ ${p.slug === 'korekta-lakieru-plonsk' ? LAMP_HTML() : ''}${p.tiers ? DROPS_HTML(
   <div class="proc">${p.steps.map(([h, t], i) => `<div class="rv" style="--d:${i * 0.06}s"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div>
 </div></section>
 
-<section class="sec-line"><div class="wrap"><div class="rv"><p class="kicker">Ceny orientacyjne</p><h2>Zakres dopasowany do stanu auta.</h2><p class="lead">${FINAL_NOTE}. Konfigurator pozwala szybko poznać orientacyjny koszt dla Twojego auta.</p></div>
-  ${p.tiers ? `<div class="years rv"><strong><small>do</small> <span class="num" data-count="5">5</span> <small>lat</small></strong><span>ochrony lakieru – deklarowana trwałość powłoki ARC Signature</span></div>` + coatingCards() : ''}<div class="prices"${p.tiers ? ' hidden' : ''}>${p.prices.map((x, i) => `<div class="price rv" style="--d:${i * 0.08}s"><h3>${esc(x.name)}</h3><p class="muted" style="margin:0">${esc(x.text)}</p><div class="amt">${x.from ? `od ${zl(x.from)}` : 'wycena indywidualna'}</div><a class="btn ghost sm" href="${bookingLink({ uslugi: x.book })}">Umów termin</a></div>`).join('')}</div>
-  <p class="finalnote">${FINAL_NOTE}.</p>
+<section class="sec-line"><div class="wrap"><div class="rv"><p class="kicker">Ceny orientacyjne</p><h2>Zakres dopasowany do stanu auta.</h2><p class="lead">Konfigurator na stronie głównej pokaże dokładną cenę dla Twojego auta.</p></div>
+  ${p.tiers ? `<div class="years rv"><strong><small>do</small> <span class="num" data-count="5">5</span> <small>lat</small></strong><span>ochrony lakieru – deklarowana trwałość Powłoki ARC Signature</span></div>` + coatingCards() : ''}<div class="prices"${p.tiers ? ' hidden' : ''}>${p.prices.map((x, i) => `<div class="price rv" style="--d:${i * 0.08}s"><h3>${esc(x.name)}</h3><p class="muted" style="margin:0">${esc(x.text)}</p><div class="amt">${x.from ? `od ${zl(x.from)}` : 'wycena indywidualna'}</div><a class="btn ghost sm" href="${bookingLink({ uslugi: x.book })}">Zarezerwuj termin</a></div>`).join('')}</div>
 </div></section>
 
 <section class="sec-line"><div class="wrap"><div class="rv"><p class="kicker">ARC Detailing · lokalnie</p><h2>Detailing dla klientów z Płońska, Arcelina i okolic.</h2><p class="lead">Pracujemy po wcześniejszym umówieniu. Przed realizacją potwierdzamy zakres, cenę i termin. Zdjęcia auta możesz wysłać na WhatsApp – pierwsza ocena jest wtedy szybsza i bardziej konkretna.</p>
-  <div class="cta-row"><a class="btn gold" href="${book}">Ustalmy termin →</a><a class="btn ghost" href="tel:${BIZ.phoneIntl}">Zadzwoń</a><a class="btn ghost" href="${BIZ.whatsapp}" rel="noopener">WhatsApp</a></div></div>
+  <div class="cta-row"><a class="btn gold" href="${book}">Zarezerwuj termin</a><a class="btn ghost" href="tel:${BIZ.phoneIntl}">Zadzwoń</a><a class="btn ghost" href="${BIZ.whatsapp}" rel="noopener">WhatsApp</a></div></div>
 </div></section>
 
 <section class="sec-line"><div class="wrap"><div class="rv"><p class="kicker">Najczęstsze pytania</p><h2>FAQ</h2></div><div class="rv">${faqHtml(p.faq)}</div>
@@ -355,7 +356,7 @@ function realizacje() {
 <section style="padding-top:24px"><div class="wrap">
   <div class="rv"><p class="kicker">Prawdziwe realizacje ARC</p><h1>Realizacje – <em>przed i po</em></h1><p class="lead">Korekta lakieru, usuwanie otarć i renowacja reflektorów w ARC Detailing w Arcelinie koło Płońska. Wszystkie zdjęcia pochodzą z naszych realizacji.</p><p class="hint">‹ Przeciągnij suwak na zdjęciu, żeby zobaczyć efekt ›</p></div>
   <div class="gal">${REALIZACJE.map((r, i) => realCard(r, i, 'h2')).join('')}</div>
-  <div class="more rv" style="gap:12px;flex-wrap:wrap"><a class="btn gold" href="${BOOKING_URL}">Ustalmy termin →</a><a class="btn ghost" href="${BIZ.instagram}" rel="noopener">Więcej na Instagramie ↗</a></div>
+  <div class="more rv" style="gap:12px;flex-wrap:wrap"><a class="btn gold" href="${BOOKING_URL}">Zarezerwuj termin</a><a class="btn ghost" href="${BIZ.instagram}" rel="noopener">Więcej na Instagramie ↗</a></div>
 </div></section>`;
   return page({ path: '/realizacje/', title: 'Realizacje przed i po | ARC Detailing Płońsk', description: `Zobacz ${REALIZACJE.length} realizacji ARC Detailing przed i po: korekta lakieru, usuwanie otarć i renowacja reflektorów. Arcelin koło Płońska.`, body, jsonld: [crumbs([['ARC Detailing', '/'], ['Realizacje', '/realizacje/']])] });
 }
@@ -372,9 +373,9 @@ function prywatnosc() {
 <h2>Ta strona</h2>
 <p>Strona arcdetailing.pl nie zbiera danych przez formularze, nie używa plików cookie, Google Analytics ani Meta Pixel. Konfigurator wyceny działa wyłącznie w Twojej przeglądarce – wybrane auto i usługi nie są nigdzie zapisywane, dopóki sam nie przejdziesz do rezerwacji.</p>
 <h2>Rezerwacja terminu</h2>
-<p>Przyciski „Ustalmy termin” i „Umów” prowadzą do formularza rezerwacji ARC w serwisie DetailDesk (detaildesk.pl). Dane podane w formularzu (imię, telefon, e-mail, auto, zakres, proponowane terminy, uwagi) służą do odpowiedzi na zapytanie, potwierdzenia terminu i realizacji usługi. DetailDesk przetwarza je w imieniu ARC Detailing jako podmiot przetwarzający. Szczegóły znajdziesz w <a href="https://detaildesk.pl/prywatnosc/?s=arc-detailing" rel="noopener">informacji o prywatności formularza</a>.</p>
+<p>Przyciski „Zarezerwuj termin” prowadzą do formularza rezerwacji ARC w serwisie DetailDesk (detaildesk.pl). Dane podane w formularzu (imię, telefon, e-mail, auto, zakres, proponowane terminy, uwagi) służą do odpowiedzi na zapytanie, potwierdzenia terminu i realizacji usługi. DetailDesk przetwarza je w imieniu ARC Detailing jako podmiot przetwarzający. Szczegóły znajdziesz w <a href="https://detaildesk.pl/prywatnosc/?s=arc-detailing" rel="noopener">informacji o prywatności formularza</a>.</p>
 <h2>Usługi zewnętrzne</h2>
-<p>Mapa w sekcji „Jak do nas trafić” jest wczytywana z OpenStreetMap dopiero po przewinięciu do niej – serwer mapy otrzymuje wtedy Twój adres IP. Przyciski WhatsApp, Instagram i Mapy Google otwierają usługi Meta i Google; wiadomość na WhatsApp zostanie wysłana dopiero, gdy sam ją wyślesz. Strona jest hostowana w GitHub Pages.</p>
+<p>Mapa w sekcji „Jak do nas trafić” jest wczytywana z OpenStreetMap dopiero po przewinięciu do niej – serwer mapy otrzymuje wtedy Twój adres IP. Przyciski WhatsApp, Instagram i Mapy Google otwierają usługi Meta i Google; wiadomość na WhatsApp zostanie wysłana dopiero, gdy sam ją wyślesz. Strona jest hostowana w GitHub Pages, a ruch do niej przechodzi przez Cloudflare (ochrona i szyfrowanie HTTPS).</p>
 <h2>Przechowywanie</h2>
 <p>Dane z rezerwacji przechowujemy przez czas potrzebny do obsługi zapytania i usługi, a następnie przez okres wymagany przepisami (np. rozliczenia) lub uzasadniony dochodzeniem roszczeń.</p>
 <h2>Twoje prawa</h2>
@@ -386,7 +387,7 @@ function prywatnosc() {
 const redirect = (to, title) => `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><title>${esc(title)}</title><script>location.replace(${JSON.stringify(to)})</script></head><body><a href="${to}">${esc(title)}</a></body></html>`;
 
 function notFound() {
-  return page({ path: '/404', title: 'Nie znaleziono strony | ARC Detailing Płońsk', description: 'Nie znaleziono strony.', noindex: true, body: `<section><div class="wrap"><h1>Nie ma takiej strony.</h1><p class="lead">Mogła zmienić adres. Zobacz naszą ofertę albo od razu umów termin.</p><div class="cta-row"><a class="btn gold" href="/">Strona główna</a><a class="btn ghost" href="${BOOKING_URL}">Ustalmy termin</a></div></div></section>` });
+  return page({ path: '/404', title: 'Nie znaleziono strony | ARC Detailing Płońsk', description: 'Nie znaleziono strony.', noindex: true, body: `<section><div class="wrap"><h1>Nie ma takiej strony.</h1><p class="lead">Mogła zmienić adres. Zobacz naszą ofertę albo od razu umów termin.</p><div class="cta-row"><a class="btn gold" href="/">Strona główna</a><a class="btn ghost" href="${BOOKING_URL}">Zarezerwuj termin</a></div></div></section>` });
 }
 
 // ---------- zapis ----------

@@ -115,9 +115,9 @@
     if (AV && S.date && !canStart(AV, S.date, needDays()).ok) S.date = '';
     if (cal) { cal.hidden = !(AV && S.step === steps.length); if (!cal.hidden) cal.innerHTML = calHTML(); }
     book.href = bookingHref(D.BOOKING_URL, S, D) + (AV && S.date ? '&data=' + S.date : '');
-    book.textContent = AV && S.date ? 'Zarezerwuj ' + new Date(S.date + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }) + ' →' : 'Ustalmy termin →';
+    book.textContent = AV && S.date ? 'Zarezerwuj termin · ' + new Date(S.date + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }) : 'Zarezerwuj termin';
     var wa = 'Cześć ARC Detailing, interesuje mnie pakiet: ' + q.lines.map(function (l) { return l.name; }).join(' + ') +
-      ' (' + q.size.name + ((S.make || S.model) ? ', ' + (S.make + ' ' + S.model).trim() : '') + '). Wycena orientacyjna od ' + q.total + ' zł.';
+      ' (' + q.size.name + ((S.make || S.model) ? ', ' + (S.make + ' ' + S.model).trim() : '') + '). Wycena orientacyjna: ' + (q.exact ? '' : 'od ') + zl(q.total) + '.';
     document.querySelector('[data-wa]').href = D.WA_BASE + '?text=' + encodeURIComponent(wa);
   }
 

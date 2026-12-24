@@ -37,9 +37,9 @@ export const SIZES = [
 export const SERVICES = [
   { id: 'pakiet-basic', cat: 'Pakiety', name: 'Pakiet Basic', price: 450, sizePrices: { small: 450, sedan: 550, suv: 650 }, desc: 'Mycie zewnętrzne, czyszczenie felg, zabezpieczenie sealantem lub woskiem.', group: 'pakiet' },
   { id: 'pakiet-standard', cat: 'Pakiety', name: 'Pakiet Standard', price: 1300, sizePrices: { small: 1300, sedan: 1500, suv: 1800 }, desc: 'Mycie zewnętrzne i wnętrza, korekta One Step, zabezpieczenie sealantem lub woskiem.', group: 'pakiet' },
-  { id: 'pakiet-premium', cat: 'Pakiety', name: 'Pakiet Premium – CarPro CQuartz UK 3.0', price: 2100, sizePrices: { small: 2100, sedan: 2400, suv: 2900 }, desc: 'Mycie zewnętrzne i wnętrza, One Step, powłoka ceramiczna (do 2 lat), niewidzialna wycieraczka, felgi z grafenem. Powłokę możesz zmienić poniżej.', group: 'pakiet' },
-  { id: 'upgrade-gyeon', cat: 'Pakiety', name: 'Premium z powłoką Gyeon Q² Syncro EVO', joined: 'Pakiet Premium – Gyeon Q² Syncro EVO', price: 300, sizePrices: { small: 300, sedan: 300, suv: 300 }, desc: 'Zamiast CarPro CQuartz UK 3.0 – maksymalny połysk, auto dłużej czyste. Deklarowana trwałość do 50 miesięcy / 50 000 km.', group: 'upgrade', requires: 'pakiet-premium' },
-  { id: 'upgrade-gtechniq', cat: 'Pakiety', name: 'Premium z powłoką Gtechniq Crystal Serum Light + EXO v5', joined: 'Pakiet Premium – Gtechniq Crystal Serum Light + EXO v5', price: 600, sizePrices: { small: 600, sedan: 600, suv: 600 }, desc: 'Zamiast CarPro CQuartz UK 3.0 – najdłuższa ochrona, najwyższa odporność na rysy. Deklarowana trwałość do 5 lat.', group: 'upgrade', requires: 'pakiet-premium' },
+  { id: 'pakiet-premium', cat: 'Pakiety', name: 'Pakiet Premium – Powłoka Start (CarPro CQuartz)', price: 2100, sizePrices: { small: 2100, sedan: 2400, suv: 2900 }, desc: 'Mycie zewnętrzne i wnętrza, One Step, Powłoka Start (do 2 lat), niewidzialna wycieraczka, felgi z grafenem. Powłokę możesz zmienić poniżej.', group: 'pakiet' },
+  { id: 'upgrade-gyeon', cat: 'Pakiety', name: 'Premium z Powłoką Pro (Gyeon Q² Syncro EVO)', joined: 'Pakiet Premium – Powłoka Pro (Gyeon Q² Syncro EVO)', price: 300, sizePrices: { small: 300, sedan: 300, suv: 300 }, desc: 'Zamiast Powłoki Start – maksymalny połysk, auto dłużej czyste. Deklarowana trwałość do 50 miesięcy / 50 000 km.', group: 'upgrade', requires: 'pakiet-premium' },
+  { id: 'upgrade-gtechniq', cat: 'Pakiety', name: 'Premium z Powłoką ARC Signature (Gtechniq Crystal Serum Light + EXO v5)', joined: 'Pakiet Premium – Powłoka ARC Signature (Gtechniq Crystal Serum Light + EXO v5)', price: 600, sizePrices: { small: 600, sedan: 600, suv: 600 }, desc: 'Zamiast Powłoki Start – najdłuższa ochrona, najwyższa odporność na rysy. Deklarowana trwałość do 5 lat.', group: 'upgrade', requires: 'pakiet-premium' },
   { id: 'mycie', cat: 'Mycie', name: 'Mycie zewnętrzne', price: 150, desc: 'Ręcznie, metodą dwóch wiader, z felgami i osuszaniem.', group: 'mycie' },
   { id: 'mycie-wosk', cat: 'Mycie', name: 'Mycie + wosk', price: 250, desc: 'Mycie i zabezpieczenie lakieru woskiem.', group: 'mycie' },
   { id: 'mycie-sealant', cat: 'Mycie', name: 'Mycie + sealant', price: 350, desc: 'Mycie i trwalsze zabezpieczenie sealantem.', group: 'mycie' },
@@ -47,9 +47,9 @@ export const SERVICES = [
   { id: 'tapicerka', cat: 'Wnętrze', name: 'Pranie tapicerki', price: 600, desc: 'Kompleksowe czyszczenie wnętrza z praniem tapicerki.' },
   { id: 'one-step', cat: 'Lakier', name: 'Korekta One Step', price: 1200, desc: 'Odświeżenie połysku i redukcja dużej części drobnych rys.', group: 'korekta' },
   { id: 'two-step', cat: 'Lakier', name: 'Korekta Two Step', price: 1800, desc: 'Mocniejsza, dwuetapowa korekta dla bardziej wymagającego lakieru.', group: 'korekta' },
-  { id: 'ceramika', cat: 'Ochrona', name: 'Powłoka Start – CarPro CQuartz UK 3.0', price: 800, desc: 'Deklarowana trwałość do 2 lat. Wymaga przygotowanego lakieru.', group: 'powloka' },
-  { id: 'ceramika-premium', cat: 'Ochrona', name: 'Powłoka Premium – Gyeon Q² Syncro EVO', price: 1500, desc: 'Dwuwarstwowa, deklarowana trwałość do 50 miesięcy / 50 000 km.', group: 'powloka' },
-  { id: 'ceramika-signature', cat: 'Ochrona', name: 'Powłoka ARC Signature – Gtechniq Crystal Serum Light + EXO v5', price: 2500, desc: 'Z hydrofobową warstwą EXO, deklarowana trwałość do 5 lat.', group: 'powloka' },
+  { id: 'ceramika', cat: 'Ochrona', name: 'Powłoka Start (CarPro CQuartz)', price: 800, desc: 'Deklarowana trwałość do 2 lat. Wymaga przygotowanego lakieru.', group: 'powloka' },
+  { id: 'ceramika-premium', cat: 'Ochrona', name: 'Powłoka Pro (Gyeon Q² Syncro EVO)', price: 1500, desc: 'Dwuwarstwowa, deklarowana trwałość do 50 miesięcy / 50 000 km.', group: 'powloka' },
+  { id: 'ceramika-signature', cat: 'Ochrona', name: 'Powłoka ARC Signature (Gtechniq Crystal Serum Light + EXO v5)', price: 2500, desc: 'Z hydrofobową warstwą EXO, deklarowana trwałość do 5 lat.', group: 'powloka' },
 ];
 // Dodatki spoza cennika DetailDesk – trafiają do rezerwacji jako uwagi
 export const ADDONS = [
@@ -59,15 +59,19 @@ export const ADDONS = [
   { id: 'glass-all', name: 'Niewidzialna wycieraczka · wszystkie szyby', price: 249, desc: 'Zabezpieczenie wszystkich szyb.', group: 'glass' },
 ];
 export const FINAL_NOTE = 'Ostateczna cena po oględzinach';
+// jedyne zdanie o potwierdzeniu ceny – pod konfiguratorem
+export const PRICE_PROMISE = 'Cenę potwierdzam po oględzinach, przed rozpoczęciem pracy – bez dopłat w trakcie i niespodzianek przy odbiorze.';
+// format ceny w tekstach: 1 200 zł (twarde spacje)
+export const zlt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0zł';
 
 // Ceny „od” pokazywane na stronie (małe auto)
 export const FROM = { wnetrze: 300, tapicerka: 600, oneStep: 1200, twoStep: 1800, ceramika: 800 };
 
 // Powłoki ceramiczne – trzy poziomy (te same ceny co w konfiguratorze)
 export const COATINGS = [
-  { id: 'ceramika', tier: 'Start', product: 'CarPro CQuartz UK 3.0', durability: 'do 2 lat', desc: 'Sprawdzona powłoka ceramiczna: połysk, łatwiejsze mycie i odpychanie wody.', from: 800 },
-  { id: 'ceramika-premium', tier: 'Premium', product: 'Gyeon Q² Syncro EVO', durability: 'do 50 miesięcy / 50 000 km', desc: 'Dwuwarstwowa powłoka: twarda baza i hydrofobowa warstwa wierzchnia.', from: 1500, featured: true },
-  { id: 'ceramika-signature', tier: 'ARC Signature', product: 'Gtechniq Crystal Serum Light + EXO v5', durability: 'do 5 lat', desc: 'Powłoka ceramiczna z hydrofobową warstwą EXO – nasz najwyższy poziom ochrony.', from: 2500 },
+  { id: 'ceramika', tier: 'Powłoka Start', product: 'CarPro CQuartz', durability: 'do 2 lat', desc: 'Sprawdzona powłoka ceramiczna: połysk, łatwiejsze mycie i odpychanie wody.', from: 800 },
+  { id: 'ceramika-premium', tier: 'Powłoka Pro', product: 'Gyeon Q² Syncro EVO', durability: 'do 50 miesięcy / 50 000 km', desc: 'Dwuwarstwowa powłoka: twarda baza i hydrofobowa warstwa wierzchnia.', from: 1500, featured: true },
+  { id: 'ceramika-signature', tier: 'Powłoka ARC Signature', product: 'Gtechniq Crystal Serum Light + EXO v5', durability: 'do 5 lat', desc: 'Powłoka ceramiczna z hydrofobową warstwą EXO – nasz najwyższy poziom ochrony.', from: 2500 },
 ];
 export const COATING_NOTE = 'Trwałość deklarowana przez producenta, przy regularnej pielęgnacji i corocznym przeglądzie powłoki w ARC.';
 
@@ -80,9 +84,9 @@ export const PACKAGES = [
     id: 'pakiet-premium', name: 'Premium', price: 2400, featured: true, tagline: 'Korekta i ochrona ceramiczna na lata.',
     items: ['Mycie zewnętrzne i wnętrza', 'Korekta lakieru One Step', 'Powłoka ceramiczna – do wyboru', 'Niewidzialna wycieraczka na szyby', 'Zabezpieczenie felg grafenem (do 6 miesięcy)'],
     coatings: [
-      { book: 'pakiet-premium', name: 'CarPro CQuartz UK 3.0', note: 'do 2 lat', price: 2400 },
-      { book: 'pakiet-premium,upgrade-gyeon', name: 'Gyeon Q² Syncro EVO', note: 'do 50 mies. / 50 000 km · maksymalny połysk, auto dłużej czyste', price: 2700 },
-      { book: 'pakiet-premium,upgrade-gtechniq', name: 'Gtechniq Crystal Serum Light + EXO v5', note: 'do 5 lat · najdłuższa ochrona, najwyższa odporność na rysy', price: 3000 },
+      { book: 'pakiet-premium', name: 'Powłoka Start (CarPro CQuartz)', note: 'do 2 lat', price: 2400 },
+      { book: 'pakiet-premium,upgrade-gyeon', name: 'Powłoka Pro (Gyeon Q² Syncro EVO)', note: 'do 50 mies. / 50 000 km · maksymalny połysk, auto dłużej czyste', price: 2700 },
+      { book: 'pakiet-premium,upgrade-gtechniq', name: 'Powłoka ARC Signature (Gtechniq Crystal Serum Light + EXO v5)', note: 'do 5 lat · najdłuższa ochrona, najwyższa odporność na rysy', price: 3000 },
     ],
   },
 ];
@@ -119,9 +123,9 @@ export const PICKUP = {
 
 export const HOME_FAQ = [
   ['Czy można przesłać zdjęcia samochodu do wstępnej wyceny?', 'Tak. Wyślij je na WhatsApp albo dołącz informację w rezerwacji. Zdjęcia pomogą dobrać wstępny zakres, ale ostateczną cenę potwierdzimy po ocenie auta.'],
-  ['Czy cena z konfiguratora jest ostateczna?', 'Nie. To orientacyjna wycena oparta na wielkości auta i wybranych usługach. Finalny zakres oraz cenę potwierdzamy przed rozpoczęciem pracy.'],
+  ['Czy cena z konfiguratora jest ostateczna?', 'To cena dla typowego stanu auta tej wielkości i wybranego zakresu. Jeśli lakier albo wnętrze będą wymagały więcej pracy, powiem o tym przy oględzinach – zanim zaczniemy, nie po.'],
   ['Jak przygotować auto przed oddaniem?', 'Usuń dokumenty i wartościowe przedmioty. Jeśli usługa obejmuje wnętrze, zabierz również rzeczy z bagażnika i schowków, które nie mają być czyszczone.'],
-  ['Czy możecie odebrać auto?', 'Tak. Odbierzemy auto spod domu lub pracy i odwieziemy je po usłudze albo podwieziemy Cię do domu po zostawieniu auta. W Płońsku gratis przy usługach od 800 zł, do 30 km – 50 zł, dalej cena do ustalenia. Zaznacz „Potrzebuję odbioru auta” lub „Potrzebuję podwiezienia” w rezerwacji i podaj adres.'],
+  ['Czy możecie odebrać auto?', 'Tak. Odbierzemy auto spod domu lub pracy i odwieziemy je po usłudze albo podwieziemy Cię do domu po zostawieniu auta. W Płońsku gratis przy usługach od 800\u00a0zł, do 30 km – 50\u00a0zł, dalej cena do ustalenia. Zaznacz „Potrzebuję odbioru auta” lub „Potrzebuję podwiezienia” w rezerwacji i podaj adres.'],
   ['Czy ARC obsługuje klientów spoza Płońska?', 'Tak. ARC działa w Arcelinie koło Płońska i obsługuje klientów z Płońska oraz okolic do około 50 km. Pracujemy po wcześniejszym umówieniu.'],
 ];
 
@@ -130,7 +134,7 @@ export const SERVICE_PAGES = [
     slug: 'korekta-lakieru-plonsk',
     nav: 'Korekta lakieru',
     title: 'Korekta lakieru Płońsk | Polerowanie auta – ARC',
-    description: 'Korekta i polerowanie lakieru w ARC Detailing Płońsk / Arcelin. One Step od 1200 zł, Two Step od 1800 zł. Redukcja rys i orientacyjna wycena online.',
+    description: 'Korekta i polerowanie lakieru w ARC Detailing Płońsk / Arcelin. One Step od 1 200 zł, Two Step od 1 800 zł. Redukcja rys i orientacyjna wycena online.',
     kicker: 'Korekta lakieru · Płońsk / Arcelin',
     h1: 'Korekta lakieru w Płońsku',
     lead: 'Przywracamy połysk i głębię koloru, redukując drobne rysy, swirle oraz zmatowienia. Zakres dobieramy do stanu lakieru i efektu, którego oczekujesz.',
@@ -145,7 +149,7 @@ export const SERVICE_PAGES = [
     steps: [['Oględziny i pomiar', 'Oceniamy stan lakieru, jego historię i bezpieczny zakres pracy.'], ['Mycie i dekontaminacja', 'Usuwamy osady, smołę i zanieczyszczenia przed polerowaniem.'], ['Próba i korekta', 'Dobieramy pastę, pad oraz liczbę etapów do konkretnego lakieru.'], ['Kontrola i zabezpieczenie', 'Sprawdzamy efekt w świetle inspekcyjnym i zabezpieczamy powierzchnię.']],
     prices: [{ name: 'One Step', text: 'Odświeżenie połysku i redukcja dużej części drobnych rys.', from: FROM.oneStep, book: 'one-step' }, { name: 'Two Step', text: 'Mocniejsza, dwuetapowa korekta dla bardziej wymagającego lakieru.', from: FROM.twoStep, book: 'two-step' }],
     faq: [
-      ['Ile kosztuje korekta lakieru?', `One Step kosztuje od ${FROM.oneStep} zł, a Two Step od ${FROM.twoStep} zł. Cena zależy od wielkości auta, twardości lakieru i liczby defektów. Ostateczną cenę podajemy po oględzinach.`],
+      ['Ile kosztuje korekta lakieru?', `One Step kosztuje od ${zlt(FROM.oneStep)}, a Two Step od ${zlt(FROM.twoStep)}. Cena zależy od wielkości auta, twardości lakieru i liczby defektów. Ostateczną cenę podajemy po oględzinach.`],
       ['Ile trwa korekta lakieru?', 'Najczęściej od jednego do kilku dni. Dokładny czas potwierdzamy po ustaleniu zakresu i zabezpieczenia.'],
       ['Czym różni się One Step od Two Step?', 'One Step odświeża lakier w jednym etapie. Two Step łączy mocniejsze cięcie z osobnym etapem wykończeniowym i pozwala poprawić bardziej zniszczony lakier.'],
       ['Czy każdą rysę można usunąć?', 'Nie. Głębokie rysy mogą wymagać zaprawki lub naprawy lakierniczej. Nie usuwamy defektu kosztem niebezpiecznego ścieńczenia lakieru.'],
@@ -170,10 +174,10 @@ export const SERVICE_PAGES = [
     get: ['Ocenę lakieru przed aplikacją', 'Mycie i pełne przygotowanie powierzchni', 'Korektę, jeśli stan lakieru tego wymaga', 'Aplikację oraz kontrolę powłoki zgodnie z jej wymaganiami'],
     steps: [['Ocena auta', 'Sprawdzamy stan lakieru i ustalamy, czy potrzebna jest korekta.'], ['Oczyszczanie', 'Mycie, dekontaminacja i odtłuszczenie przygotowują powierzchnię.'], ['Przygotowanie lakieru', 'Nowy lub wcześniej korygowany lakier może wymagać mniejszego zakresu. Pozostałe auta zwykle wymagają polerowania.'], ['Aplikacja i utwardzanie', 'Nakładamy dobrane zabezpieczenie i zapewniamy mu właściwe warunki po aplikacji.']],
     tiers: true, // karty powłok Start / Premium / ARC Signature
-    prices: [{ name: 'Powłoka Start', text: 'CarPro CQuartz UK 3.0', from: 800, book: 'ceramika' }, { name: 'Powłoka Premium', text: 'Gyeon Q² Syncro EVO', from: 1500, book: 'ceramika-premium' }, { name: 'Powłoka ARC Signature', text: 'Gtechniq Crystal Serum Light + EXO v5', from: 2500, book: 'ceramika-signature' }],
+    prices: [{ name: 'Powłoka Start', text: 'CarPro CQuartz', from: 800, book: 'ceramika' }, { name: 'Powłoka Pro', text: 'Gyeon Q² Syncro EVO', from: 1500, book: 'ceramika-premium' }, { name: 'Powłoka ARC Signature', text: 'Gtechniq Crystal Serum Light + EXO v5', from: 2500, book: 'ceramika-signature' }],
     faq: [
-      ['Ile kosztuje powłoka ceramiczna?', 'Powłoka Start (CarPro CQuartz UK 3.0) od 800 zł, Premium (Gyeon Q² Syncro EVO) od 1500 zł, ARC Signature (Gtechniq Crystal Serum Light + EXO v5) od 2500 zł. Do tego dochodzi przygotowanie lakieru, którego zakres ustalamy po oględzinach.'],
-      ['Jak długo utrzymuje się zabezpieczenie lakieru?', 'Zależy od produktu, przygotowania powierzchni, przebiegu i sposobu mycia. Producenci deklarują: Start do 2 lat, Premium do 50 miesięcy / 50 000 km, ARC Signature do 5 lat – przy regularnej pielęgnacji i corocznym przeglądzie powłoki w ARC.'],
+      ['Ile kosztuje powłoka ceramiczna?', 'Powłoka Start (CarPro CQuartz) od 800\u00a0zł, Powłoka Pro (Gyeon Q² Syncro EVO) od 1\u00a0500\u00a0zł, Powłoka ARC Signature (Gtechniq Crystal Serum Light + EXO v5) od 2\u00a0500\u00a0zł. Do tego dochodzi przygotowanie lakieru, którego zakres ustalamy po oględzinach.'],
+      ['Jak długo utrzymuje się zabezpieczenie lakieru?', 'Zależy od produktu, przygotowania powierzchni, przebiegu i sposobu mycia. Producenci deklarują: Powłoka Start do 2 lat, Powłoka Pro do 50 miesięcy / 50 000 km, Powłoka ARC Signature do 5 lat – przy regularnej pielęgnacji i corocznym przeglądzie powłoki w ARC.'],
       ['Czy przed ceramiką trzeba polerować samochód?', 'Najczęściej tak, ponieważ powłoka utrwala aktualny wygląd lakieru. W nowym lub niedawno korygowanym aucie wystarczający zakres potwierdzamy po oględzinach.'],
       ['Czy ceramika chroni przed rysami?', 'Ogranicza drobne ślady i ułatwia pielęgnację, ale nie zabezpiecza przed każdym zarysowaniem, uderzeniem kamienia ani niewłaściwym myciem.'],
       ['Kiedy można odebrać auto?', 'Termin odbioru zależy od przygotowania i czasu potrzebnego na wstępne utwardzenie powłoki. Podajemy go przed rozpoczęciem prac.'],
@@ -197,10 +201,10 @@ export const SERVICE_PAGES = [
     steps: [['Ocena wnętrza', 'Sprawdzamy materiały, zabrudzenia i miejsca wymagające większej uwagi.'], ['Odkurzanie', 'Usuwamy luźny brud z foteli, podłogi, bagażnika i szczelin.'], ['Czyszczenie lub pranie', 'Dobieramy zakres do tapicerki, plastików, szyb oraz stopnia zabrudzenia.'], ['Kontrola i dosuszenie', 'Sprawdzamy efekt i przekazujemy informację o dalszym schnięciu, jeśli było wykonywane pranie.']],
     prices: [{ name: 'Odświeżenie wnętrza', text: 'Odkurzanie oraz czyszczenie plastików, szyb i dywaników.', from: FROM.wnetrze, book: 'wnetrze' }, { name: 'Pranie tapicerki', text: 'Kompleksowe czyszczenie wnętrza z praniem tapicerki.', from: FROM.tapicerka, book: 'tapicerka' }],
     faq: [
-      ['Ile kosztuje detailing wnętrza?', `Odświeżenie wnętrza kosztuje od ${FROM.wnetrze} zł, a pranie tapicerki od ${FROM.tapicerka} zł. Ostateczną cenę podajemy po oględzinach.`],
+      ['Ile kosztuje detailing wnętrza?', `Odświeżenie wnętrza kosztuje od ${zlt(FROM.wnetrze)}, a pranie tapicerki od ${zlt(FROM.tapicerka)}. Ostateczną cenę podajemy po oględzinach.`],
       ['Ile trwa detailing wnętrza?', 'Od kilku godzin do pełnego dnia lub dłużej przy kompleksowym praniu. Czas zależy od wielkości auta, materiałów i stopnia zabrudzenia.'],
       ['Czy po praniu auto jest od razu suche?', 'Nie zawsze. Czas schnięcia zależy od pogody, materiału i wentylacji. Przed odbiorem podajemy realny stan i zalecenia.'],
-      ['Czy usuniecie każdy zapach i każdą plamę?', 'Nie można tego uczciwie zagwarantować. Część zabrudzeń mogła trwale zmienić materiał, a źródło zapachu może wymagać dodatkowego zakresu.'],
+      ['Czy usuniecie każdy zapach i każdą plamę?', 'Większość plam i zapachów usuwam całkowicie. Jeśli coś trwale wniknęło w materiał, powiem o tym przy oględzinach – zanim zaczniemy, nie po.'],
       ['Jak przygotować auto?', 'Zabierz dokumenty, wartościowe przedmioty oraz foteliki, jeśli mają nie być czyszczone. Resztę ustalimy przed realizacją.'],
     ],
   },

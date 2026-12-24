@@ -1,4 +1,14 @@
 // Wspólne interakcje strony: wjazd sekcji, suwaki przed/po, mapa ładowana po przewinięciu. Bez bibliotek.
+// menu na telefonie (hamburger)
+(function () {
+  var top = document.querySelector('.top'), btn = document.querySelector('[data-burger]');
+  if (!top || !btn) return;
+  function set(open) { top.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? 'Zamknij menu' : 'Menu'); }
+  btn.addEventListener('click', function () { set(!top.classList.contains('open')); });
+  top.addEventListener('click', function (e) { if (e.target.closest('.nav a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 900) set(false); });
+})();
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;

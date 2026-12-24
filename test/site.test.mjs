@@ -60,8 +60,11 @@ test('wszystkie strony: lang="pl", tytuł, opis, canonical, stopka DetailDesk', 
   }
 });
 
-test('SEO lokalne: AutoWash z telefonem, obszarem 50 km i cenami od', () => {
-  const b = lds(html('index.html')).find((x) => x['@type'] === 'AutoWash');
+test('SEO lokalne: AutoRepair/LocalBusiness z telefonem, obszarem 50 km, Instagramem i cenami od', () => {
+  const b = lds(html('index.html')).find((x) => [].concat(x['@type']).includes('AutoRepair'));
+  assert.deepEqual(b['@type'], ['AutoRepair', 'LocalBusiness']);
+  assert.ok(b.sameAs.includes('https://www.instagram.com/arcdetailing.plonsk'));
+  assert.equal(b.address.postalCode, '09-100');
   assert.equal(b.telephone, '+48 691 192 432');
   assert.equal(b.areaServed.find((a) => a['@type'] === 'GeoCircle').geoRadius, 50000);
   assert.equal(b.address.addressLocality, 'Arcelin');
@@ -118,11 +121,28 @@ test('pakiety, powłoki (3 poziomy), chemia, bony, ikony, DetailDesk w stopce', 
   const h = html('index.html');
   assert.match(h, /Pakiet<\/div><h3>Basic<\/h3>[\s\S]*Mycie zewnętrzne[\s\S]*Czyszczenie felg[\s\S]*sealantem lub woskiem[\s\S]*od 550\u00a0zł/);
   assert.match(h, /<h3>Standard<\/h3>[\s\S]*Korekta lakieru One Step[\s\S]*od 1\u00a0500\u00a0zł/);
-  assert.match(h, /pack rv featured[\s\S]*Najczęściej wybierany[\s\S]*<h3>Premium<\/h3>[\s\S]*Niewidzialna wycieraczka[\s\S]*grafenem \(do 6 miesięcy\)[\s\S]*CarPro CQuartz UK 3\.0<small>do 2 lat<\/small><\/span><b>od 2\u00a0400\u00a0zł[\s\S]*Gyeon Q² Syncro EVO<small>[^<]*maksymalny połysk[^<]*<\/small><\/span><b>od 2\u00a0700\u00a0zł[\s\S]*Gtechniq Crystal Serum Light \+ EXO v5<small>[^<]*najdłuższa ochrona[^<]*<\/small><\/span><b>od 3\u00a0000\u00a0zł[\s\S]*Trwałość deklarowana przez producenta[\s\S]*od 2\u00a0400\u00a0zł/);
-  assert.ok(!/proporcjonal/i.test(h) && h.includes('Ostateczna cena po oględzinach'), 'bez dopisku o proporcjach, z oględzinami');
+  assert.match(h, /pack rv featured[\s\S]*Najczęściej wybierany[\s\S]*<h3>Premium<\/h3>[\s\S]*Niewidzialna wycieraczka[\s\S]*grafenem \(do 6 miesięcy\)[\s\S]*Powłoka Start \(CarPro CQuartz\)<small>do 2 lat<\/small><\/span><b>od 2\u00a0400\u00a0zł[\s\S]*Powłoka Pro \(Gyeon Q² Syncro EVO\)<small>[^<]*maksymalny połysk[^<]*<\/small><\/span><b>od 2\u00a0700\u00a0zł[\s\S]*Powłoka ARC Signature \(Gtechniq Crystal Serum Light \+ EXO v5\)<small>[^<]*najdłuższa ochrona[^<]*<\/small><\/span><b>od 3\u00a0000\u00a0zł[\s\S]*Trwałość deklarowana przez producenta[\s\S]*od 2\u00a0400\u00a0zł/);
+  assert.ok(!/proporcjonal/i.test(h) && !h.includes('Ostateczna cena po oględzinach'), 'bez dopisku o proporcjach i bez starego zdania');
+  assert.equal(h.split('Cenę potwierdzam po oględzinach').length - 1, 1, 'zdanie o cenie tylko raz');
+  assert.ok(h.indexOf('class="promise') > h.indexOf('data-cfg') && h.indexOf('class="promise') < h.indexOf('id="realizacje"'), 'pod konfiguratorem');
+  assert.match(h, /aria-pressed="true"><span class="chk" aria-hidden="true"><\/span><span class="t"><b>Sedan \/ kombi/, 'konfigurator domyślnie: sedan / kombi');
+  assert.match(h, /data-svc="upgrade-gyeon"[\s\S]*?<span class="p">\+300\u00a0zł<\/span>/, 'dopłata do Powłoki Pro jako +300 zł');
+  assert.ok(!/>Pakiet Basic<\/b>[\s\S]{0,200}od 450/.test(h), 'pakiety w konfiguratorze bez ceny małego auta');
+  assert.match(h, /<b class="g big">250 zł<\/b>/);
+  assert.match(h, /class="ba-tag l"[^>]*>PRZED<\/span> <span class="ba-tag r"[^>]*>PO<\/span>/);
+  assert.match(h, /data-burger[\s\S]*?<\/button>/);
+  assert.match(h, /alt="ARC Detailing – strona główna"/);
+  assert.match(h, /Pakiety od 550\u00a0zł, odbiór auta spod domu\./);
+  assert.match(h, /Zarezerwuj termin<\/a><a class="btn ghost" href="\/#wycena">Sprawdź cenę w 1 minutę<\/a>/);
+  assert.match(h, /CarPro · Gyeon · Gtechniq<\/li><li>Odbiór auta w Płońsku gratis od 800\u00a0zł<\/li><li>Zdjęcia postępu w telefonie/);
+  for (const f of ['index.html', 'korekta-lakieru-plonsk/index.html', 'realizacje/index.html', '404.html']) {
+    const x = html(f);
+    assert.ok(!/<(a|button)[^>]*>(Ustalmy termin|Umów termin|Zarezerwuj pakiet|Zarezerwuj korektę|Zarezerwuj z odbiorem|Zarezerwuj)( →)?</.test(x), f + ': jednolite przyciski rezerwacji');
+    assert.ok(!/href="#(wycena|odbior|dojazd|kontakt)"/.test(x), f + ': linki menu bezwzględne');
+  }
   assert.ok(!h.includes('ARC Signature</h3><p class="muted">Pełna korekta'), 'stare pakiety usunięte');
   for (const c of ['ADBL', 'Koch-Chemie', 'CarPro', 'Gyeon', 'Gtechniq', 'Labocosmetica']) assert.ok(h.includes(`<li>${c}</li>`), c);
-  assert.ok(h.indexOf('class="chem') > h.indexOf('id="efekty"') && h.indexOf('class="chem') < h.indexOf('id="uslugi"'), 'chemia pod realizacjami');
+  assert.ok(h.indexOf('class="chem') > h.indexOf('id="realizacje"') && h.indexOf('class="chem') < h.indexOf('id="uslugi"'), 'chemia pod realizacjami');
   assert.match(h, /id="bony"[\s\S]*Bon na pakiet/);
   assert.ok(!/[🚗🧍]/u.test(h), 'bez emoji w sekcji odbioru');
   assert.ok(!h.includes('dd-note'), 'zdanie o DetailDesk tylko w stopce');
@@ -130,9 +150,9 @@ test('pakiety, powłoki (3 poziomy), chemia, bony, ikony, DetailDesk w stopce', 
   assert.match(h, /class="hero-media/);
   assert.ok(!h.includes('id="opinie"'), 'bez sekcji opinii');
   const z = html('zabezpieczenie-lakieru-plonsk/index.html');
-  assert.match(z, /<div class="tier-name">Start<\/div><h3>CarPro CQuartz UK 3\.0<\/h3>[\s\S]*do 2 lat[\s\S]*od 800/);
+  assert.match(z, /<div class="tier-name">Powłoka Start<\/div><h3>CarPro CQuartz<\/h3>[\s\S]*do 2 lat[\s\S]*od 800/);
   assert.match(z, /tier rv featured[\s\S]*Najczęściej wybierana[\s\S]*Gyeon Q² Syncro EVO[\s\S]*do 50 miesięcy \/ 50 000 km[\s\S]*od 1\u00a0500/);
-  assert.match(z, /ARC Signature<\/div><h3>Gtechniq Crystal Serum Light \+ EXO v5<\/h3>[\s\S]*do 5 lat[\s\S]*od 2\u00a0500/);
+  assert.match(z, /Powłoka ARC Signature<\/div><h3>Gtechniq Crystal Serum Light \+ EXO v5<\/h3>[\s\S]*do 5 lat[\s\S]*od 2\u00a0500/);
   assert.ok(z.includes('Trwałość deklarowana przez producenta, przy regularnej pielęgnacji i corocznym przeglądzie powłoki w ARC.'));
   for (const f of ['index.html', 'zabezpieczenie-lakieru-plonsk/index.html']) assert.ok(!/gwarancj/i.test(html(f)), 'bez słowa „gwarancja” – ' + f);
   const ids = C.SERVICES.filter((s) => s.group === 'powloka').map((s) => [s.id, s.price]);
@@ -155,9 +175,9 @@ test('lampa inspekcyjna (korekta), krople i paski trwałości (powłoki), sylwet
   assert.match(k, /data-lamp[\s\S]*korekta-czarnego-lakieru-przed-900\.webp[\s\S]*data-lamp-state="po"/);
   const z = html('zabezpieczenie-lakieru-plonsk/index.html');
   assert.equal((z.match(/<i style="--x:/g) || []).length, 16, '16 kropel');
-  assert.match(z, /CarPro CQuartz UK 3\.0<\/span><b>do 2 lat[\s\S]*--w:40%/);
-  assert.match(z, /Gyeon Q² Syncro EVO<\/span><b>do 50 miesięcy \/ 50 000 km[\s\S]*--w:83%/);
-  assert.match(z, /Gtechniq CSL \+ EXO v5<\/span><b>do 5 lat[\s\S]*--w:100%/);
+  assert.match(z, /Powłoka Start \(CarPro CQuartz\)<\/span><b>do 2 lat[\s\S]*--w:40%/);
+  assert.match(z, /Gyeon Q² Syncro EVO\)<\/span><b>do 50 miesięcy \/ 50 000 km[\s\S]*--w:83%/);
+  assert.match(z, /Gtechniq CSL \+ EXO v5\)<\/span><b>do 5 lat[\s\S]*--w:100%/);
   const h = html('index.html');
   assert.match(h, /data-carsvg[\s\S]*v-small[\s\S]*v-sedan[\s\S]*v-suv/);
   for (const p of ['paint', 'wheel', 'glass', 'int']) assert.ok(h.includes(`data-part="${p}"`), p);
@@ -172,7 +192,7 @@ test('cennik pakietów: dokładne ceny dla każdego rozmiaru', async () => {
     'pakiet-premium,upgrade-gyeon': [2400, 2700, 3200], 'pakiet-premium,upgrade-gtechniq': [2700, 3000, 3500],
   };
   for (const [ids, prices] of Object.entries(want)) assert.deepEqual(['small', 'sedan', 'suv'].map((s) => price(s, ids.split(','))), prices, ids);
-  assert.deepEqual(quote({ sizeId: 'suv', serviceIds: ['pakiet-premium', 'upgrade-gyeon'] }, C).lines.map((l) => [l.name, l.price]), [['Pakiet Premium – Gyeon Q² Syncro EVO', 3200]]);
+  assert.deepEqual(quote({ sizeId: 'suv', serviceIds: ['pakiet-premium', 'upgrade-gyeon'] }, C).lines.map((l) => [l.name, l.price]), [['Pakiet Premium – Powłoka Pro (Gyeon Q² Syncro EVO)', 3200]]);
   assert.equal(quote({ sizeId: 'suv', serviceIds: ['pakiet-basic'] }, C).exact, true);
   assert.equal(quote({ sizeId: 'suv', serviceIds: ['pakiet-basic', 'one-step'] }, C).exact, false);
 });
