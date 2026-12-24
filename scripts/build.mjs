@@ -29,7 +29,7 @@ const heroMedia = () => HERO_VIDEO
   ? `<div class="hero-media has-media"><video autoplay muted loop playsinline preload="metadata"${HERO_IMG ? ' poster="/media/hero.webp"' : ''} aria-label="ARC Detailing przy pracy"><source src="/media/hero.mp4" type="video/mp4"></video></div>`
   : HERO_IMG
     ? '<div class="hero-media has-media"><img src="/media/hero.webp" width="1280" height="800" alt="Auto po detailingu w ARC Detailing" fetchpriority="high"></div>'
-    : '<div class="hero-media" data-placeholder="hero.mp4 / hero.webp"><span class="em-big"><img src="/img/arc-emblem-520.webp" width="520" height="520" alt="Logo ARC Detailing Płońsk – Clean &amp; Slick" fetchpriority="high"></span><p>PRECYZJA W KAŻDYM DETALU</p></div>';
+    : '<div class="hero-media" data-placeholder="hero.mp4 / hero.webp"><span class="em-big"><img src="/img/arc-emblem-520.webp" width="520" height="520" alt="Logo ARC Detailing – Clean &amp; Slick" fetchpriority="high"></span><p>PRECYZJA W KAŻDYM DETALU</p></div>';
 const coatingCards = () => `<div class="tiers">${COATINGS.map((c, i) => `<div class="tier rv${c.featured ? ' featured' : ''}" style="--d:${i * 0.08}s">${c.featured ? '<span class="badge">Najczęściej wybierana</span>' : ''}<div class="tier-name">${esc(c.tier)}</div><h3>${esc(c.product)}</h3><p class="muted">${esc(c.desc)}</p><div class="dur">Deklarowana trwałość: <b>${esc(c.durability)}</b></div><div class="amt">od ${zl(c.from)}</div><a class="btn ${c.featured ? 'gold' : 'ghost'} sm" href="${bookingLink({ uslugi: c.id })}">Zarezerwuj termin</a></div>`).join('')}</div><p class="fine rv">${esc(COATING_NOTE)}</p>`;
 
 const LAMP_HTML = () => `<section class="sec-line" id="lampa"><div class="wrap">
@@ -93,7 +93,7 @@ const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'Breadcr
 
 // ---------- układ ----------
 const header = () => `<header class="top"><div class="wrap">
-  <a class="logo" href="/"><span class="em"><img src="/img/arc-emblem-96.webp" width="48" height="48" alt="ARC Detailing – strona główna"></span><span class="logo-txt" aria-hidden="true"><b>ARC <span>DETAILING</span></b><small>PŁOŃSK</small></span></a>
+  <a class="logo" href="/"><span class="em"><img src="/img/arc-emblem-96.webp" width="48" height="48" alt="ARC Detailing – strona główna"></span><span class="logo-txt" aria-hidden="true"><b>ARC <span>DETAILING</span></b></span></a>
   <nav class="nav" id="menu" aria-label="Menu"><a href="/realizacje/">Realizacje</a><a href="/#wycena">Wycena online</a><a href="/#aplikacja">Jak to działa</a><a href="/#dojazd">Dojazd</a><a href="/#kontakt">Kontakt</a><a class="nav-tel" href="tel:${BIZ.phoneIntl}">Zadzwoń: ${BIZ.phone}</a></nav>
   <a class="tel" href="tel:${BIZ.phoneIntl}"><small>KONTAKT</small><b>${BIZ.phone}</b></a>
   <a class="btn gold sm" href="${BOOKING_URL}">Zarezerwuj termin</a>
@@ -104,7 +104,7 @@ const header = () => `<header class="top"><div class="wrap">
 const footer = () => `<a class="sticky-cta btn gold" href="${BOOKING_URL}" data-sticky>Zarezerwuj termin</a>
 <footer><div class="wrap">
   <nav aria-label="Usługi">${SERVICE_PAGES.map((p) => `<a href="/${p.slug}/">${esc(p.nav)}</a>`).join('')}<a href="/realizacje/">Realizacje</a><a href="/#wycena">Wycena online</a><a href="${BOOKING_URL}">Rezerwacja</a></nav>
-  <div><b style="color:var(--text)">ARC Detailing Płońsk</b> · Arcelin koło Płońska · <a href="tel:${BIZ.phoneIntl}">${BIZ.phone}</a> · <a href="mailto:${BIZ.email}">${BIZ.email}</a> · <a href="${BIZ.instagram}" rel="noopener">Instagram</a> · <a href="/prywatnosc/">Prywatność</a></div>
+  <div><b style="color:var(--text)">ARC Detailing</b> · Arcelin koło Płońska · <a href="tel:${BIZ.phoneIntl}">${BIZ.phone}</a> · <a href="mailto:${BIZ.email}">${BIZ.email}</a> · <a href="${BIZ.instagram}" rel="noopener">Instagram</a> · <a href="/prywatnosc/">Prywatność</a></div>
   <div class="dd"><a href="https://detaildesk.pl/" rel="noopener" aria-label="DetailDesk"><img src="/img/detaildesk-logo.svg" width="94" height="16" alt="" loading="lazy"></a> Rezerwacje działają w <a href="https://detaildesk.pl/" rel="noopener">DetailDesk</a> – naszej autorskiej aplikacji dla studiów detailingowych.</div>
 </div></footer>`;
 
